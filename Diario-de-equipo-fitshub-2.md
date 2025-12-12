@@ -1,28 +1,26 @@
-Esta es una plantilla propuesta para llevar el diario del equipo. Esta plantilla se puede modificar o adaptar según las necesidades pero el diario del equipo debe seguir las recomendaciones que se exponen en este documento y en el enunciado del "Proyecto de curso" que se encuentra disponible en la [wiki de la asignatura](https://1984.lsi.us.es/wiki-egc/).
+# fitshub-2
 
-Es importante que no haga un diario con todas las decisiones que tome, solo incluya las que sean de interés para el desarrollo del proyecto en equipo
-
-# Nombre del proyecto, por ejemplo: salmorejo-hub
-(usar el nombra del proyecto siguiendo el patrón indicado)
-* grupo X (1, 2 o 3 según corresponda)
-* Curso escolar: 2024/2025
+* Grupo 2
+* Curso escolar: 2025/2026
 * Asignatura: Evolución y gestión de la configuración
+
 ## Miembros del grupo (en orden alfabético según apellido): 
-* [Apellidos, nombre](https://github.com/nombredeusuariodegithub)
-* [Apellidos, nombre](https://github.com/nombredeusuariodegithub)
-* [Apellidos, nombre](https://github.com/nombredeusuariodegithub)
-* [Apellidos, nombre](https://github.com/nombredeusuariodegithub)
-* [Apellidos, nombre](https://github.com/nombredeusuariodegithub)
+* [Ferrería Hijón, Pablo](https://github.com/PFerreria)
+* [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros)
+* [Herrera Urbano, Daniel](https://github.com/daniherurb)
+* [Mora Pérez, Ignacio](https://github.com/IMora04)
+* [Quirós Quiroga, María](https://github.com/mquirosq)
+* [Rodríguez Narbona, Guillermo](https://github.com/grnln)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: TR
-* Total de reuniones presenciales: TRP
-* Total de reuniones virtuales: TRV
-* Total de tiempo empleado en reuniones presenciales: TTRP
+* Total de reuniones: 5
+* Total de reuniones presenciales: 1
+* Total de reuniones virtuales: 4
+* Total de tiempo empleado en reuniones presenciales: 1 hora
 * Total de tiempo empleado en reuniones virtuales: TTRP
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
-## ACTA 2024-01
+## ACTA 2025-01
 (_usar el formato año-identificador para poner número al acta. En dicho identificador se recomienda usar un número incremental. La primera reunión deberá tener los acuerdos tomados para el "acta fundacional" según lo que se refleja en el enunciado del proyecto_)
 * Asistentes: A, B, C
 * Acuerdos tomados:
