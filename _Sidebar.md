@@ -1,9 +1,12 @@
-## fits-hub-1
-- [Portada] (Portada-1)
-- [Documentación del proyecto] (documentacion-1)
-- [Diario de Equipo] (diario-1)
+## Índice
+* [Home](Home)
 
-## fits-hub-2
-- [Portada] (portada-2)
-- [Documentación del proyecto] (documentacion-2)
-- [Diario de Equipo] (diario-2)
+## fitshub-1
+* [Portada](Portada)
+* [Documentación del proyecto](Documentacion-1)
+* [Diario de Equipo](Diario-1)
+
+## fitshub-2
+* [Portada](Portada_fitshub-2)
+* [Documentación del proyecto](Documentacion-2)
+* [Diario de Equipo](Diario-2)
