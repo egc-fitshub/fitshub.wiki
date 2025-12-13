@@ -45,6 +45,8 @@
   * **Acuerdo 2025-01-20:** Se creará un workflow de *GitHub Actions* para ejecutar un linter al hacer *push* a `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
   * **Acuerdo 2025-01-21:** Se implementará un workflow de *GitHub Actions* para generar automáticamente un *tag* y una *release* con notas, siguiendo el versionado semántico, al hacer *push* a `main`.
   * **Acuerdo 2025-01-22:** Se definirá un workflow en *GitHub Actions* para ejecutar Codacy automáticamente ante cualquier *push* a las ramas `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
+  * **Acuerdo 2025-01-23:** Se definirá un workflow en *GitHub Actions* para asegurar que los mensajes de commit siguen Conventional Commits automáticamente ante cualquier *push* a las ramas `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
+
 
 
 ## ACTA 2025-02
