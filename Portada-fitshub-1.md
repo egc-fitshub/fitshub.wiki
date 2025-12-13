@@ -2,7 +2,7 @@
 * Grupo 1
 * Curso escolar: 2025/2026
 * Asignatura: Evolución y gestión de la configuración
-## Miembros del equipo (en orden alfabético según apellido): escala de 1 al 10 con el esfuerzo hecho en el proyecto (10 mayor implicación, 1 menor implicación)
+## Miembros del equipo
 | Miembro | Implicación | Foto |
 | ------------- | ------------- | ------------- |
 | [Acuña Bellido, Aarón Jesús](https://github.com/aaronacuuna) | 10 | <img width="105" height="105" alt="aaron egc" src="https://github.com/user-attachments/assets/6b6d54ff-5d06-430c-a6a6-16fb196d5eb4" />
