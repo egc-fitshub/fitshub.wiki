@@ -53,10 +53,10 @@
   * **Acuerdo 2025-02-01:** Se realizarán los WIs [download counter](https://github.com/EGCETSII/uvlhub/issues/105), [embeddable badge](https://github.com/EGCETSII/uvlhub/issues/102), [trending datasets](https://github.com/EGCETSII/uvlhub/issues/100), [automatic recommendations](https://github.com/EGCETSII/uvlhub/issues/98), [mailhog](https://github.com/EGCETSII/uvlhub/issues/95) y [upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70).
   * **Acuerdo 2025-02-02:** El responsable del WI [download counter](https://github.com/EGCETSII/uvlhub/issues/105) será Daniel Herrera.
   * **Acuerdo 2025-02-03:** El responsable del WI [embeddable badge](https://github.com/EGCETSII/uvlhub/issues/102) será Luis Gómez de Terreros.
-  * **Acuerdo 2025-02-04:** El responsable del WI [trending datasets](https://github.com/EGCETSII/uvlhub/issues/100) será ???.
+  * **Acuerdo 2025-02-04:** El responsable del WI [trending datasets](https://github.com/EGCETSII/uvlhub/issues/100) será Ignacio Mora.
   * **Acuerdo 2025-02-05:** El responsable del WI [automatic recommendations](https://github.com/EGCETSII/uvlhub/issues/98) será Pablo Ferrería.
   * **Acuerdo 2025-02-06:** El responsable del WI [mailhog](https://github.com/EGCETSII/uvlhub/issues/95) será María Quirós.
-  * **Acuerdo 2025-02-07:** El responsable del WI [upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) será ???.
+  * **Acuerdo 2025-02-07:** El responsable del WI [upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) será Guillermo Rodríguez.
 
 ## ACTA 2025-03
 * **Asistentes:** todos los integrantes del equipo fitshub-2.
