@@ -58,18 +58,6 @@
   * **Acuerdo 2025-02-06:** El responsable del WI [mailhog](https://github.com/EGCETSII/uvlhub/issues/95) será María Quirós.
   * **Acuerdo 2025-02-07:** El responsable del WI [upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) será Guillermo Rodríguez.
 
-
-## ACTA 2025-02
-* **Asistentes:** todos los integrantes del equipo fitshub-1.
-* **Acuerdos tomados**:
-  * **Acuerdo 2025-02-01:** Se realizarán los WIs [exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99), [create communities](https://github.com/EGCETSII/uvlhub/issues/74), [integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93), [two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89), [recover my password](https://github.com/EGCETSII/uvlhub/issues/82) y [admin roles](https://github.com/EGCETSII/uvlhub/issues/77).
-  * **Acuerdo 2025-02-02:** El responsable del WI [exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99) será Raúl Calero.
-  * **Acuerdo 2025-02-03:** El responsable del WI [create communities](https://github.com/EGCETSII/uvlhub/issues/74) será Miguel Prado.
-  * **Acuerdo 2025-02-04:** El responsable del WI [integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93) será Javier Arellano.
-  * **Acuerdo 2025-02-05:** El responsable del WI [two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89) será Aarón Jesús Acuña.
-  * **Acuerdo 2025-02-06:** El responsable del WI [recover my password](https://github.com/EGCETSII/uvlhub/issues/82) será Pablo Romero.
-  * **Acuerdo 2025-02-07:** El responsable del WI [admin roles](https://github.com/EGCETSII/uvlhub/issues/77) será Álvaro Barragán.
-
 ## ACTA 2025-03
 * **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán. Del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
 * **Acuerdos tomados**:
