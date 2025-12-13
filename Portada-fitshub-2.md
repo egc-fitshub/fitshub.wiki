@@ -4,14 +4,14 @@
 * Asignatura: Evolución y gestión de la configuración
 
 ## Miembros del equipo:
-| Miembro | Implicación |
-| ------------- | ------------- |
-| [Ferrería Hijón, Pablo](https://github.com/PFerreria) | 10 |
-| [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros) | 10 |
-| [Herrera Urbano, Daniel](https://github.com/daniherurb) | 10 |
-| [Mora Pérez, Ignacio](https://github.com/IMora04) | 10 |
-| [Quirós Quiroga, María](https://github.com/mquirosq) | 10 |
-| [Rodríguez Narbona, Guillermo](https://github.com/grnln) | 10 |
+| Miembro | Implicación | Foto |
+| ------------- | ------------- | ------------- |
+| [Ferrería Hijón, Pablo](https://github.com/PFerreria) | 10 | <img src="fotos/Pablo.png" alt="Pablo Ferrería" width="80"> |
+| [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros) | 10 | <img src="fotos/Luis.png" alt="Luis Gómez de Terreros" width="80"> |
+| [Herrera Urbano, Daniel](https://github.com/daniherurb) | 10 | <img src="fotos/Daniel.png" alt="Daniel Herrera" width="80"> |
+| [Mora Pérez, Ignacio](https://github.com/IMora04) | 10 | <img src="fotos/Ignacio.png" alt="Ignacio Mora" width="80"> |
+| [Quirós Quiroga, María](https://github.com/mquirosq) | 10 | <img src="fotos/Maria.png" alt="María Quirós" width="80"> |
+| [Rodríguez Narbona, Guillermo](https://github.com/grnln) | 10 | <img src="fotos/Guillermo.png" alt="Guillermo Rodríguez" width="80"> |
 
 ## Enlaces de interés:
 * [Repositorio de código](https://github.com/egc-fitshub/fitshub) 
