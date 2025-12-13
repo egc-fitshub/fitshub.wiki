@@ -62,11 +62,11 @@
 * **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán. Del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
 * **Acuerdos tomados**:
   * **Acuerdo 2025-03-01:** Los encargados de realizar los scripts de CI definidos en la primera reunión conjunta serán los **miembros del grupo fitshub-1**
-  * **Acuerdo 2025-03-02:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta serán los **miembros del grupo fitshub-2.**
+  * **Acuerdo 2025-03-02:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta, así como de un nuevo script, _Telegram Notifications_, que enviará notificaciones de Telegram con el resultado de las Github Actions cada vez que se lance, serán los **miembros del grupo fitshub-2.**
   * **Acuerdo 2025-03-03:** Se definen inicialmente los siguientes niveles de prioridad para las incidencias: **Alta**, **Baja** y **Media**
   * **Acuerdo 2025-03-04:** Se definen inicialmente los siguientes estados para las incidencias: **Pendiente**, **En Progreso**, **Hecha**
   * **Acuerdo 2025-03-05:** Se definen inicialmente las siguientes responsabilidades para las incidencias: **Comunes**, **Grupo 1**, **Grupo 2**
   * **Acuerdo 2025-03-06:** Se definen inicialmente los siguientes tipos de incidencias: **Work Items** (WI), **Pipeline** (tareas relacionadas con el flujo de CI/CD) e **Incidence** (bugs o incidencias)
   * **Acuerdo 2025-03-07:** Se define como único rol inicial para la gestión de incidencias **"Developer"**.
   * **Acuerdo 2025-03-08:** Se acuerda que cada grupo realizará uno de los work items obligatorios, en concreto, el grupo 1 realizará la implementación de **Fakenodo** y el grupo 2 realizará la evolución de **UVLhub** a **Fitshub**.
-  * **Acuerdo 2025-03-08:** Se recuerda que cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo.
+  * **Acuerdo 2025-03-09:** Se recuerda que cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo.
