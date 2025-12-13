@@ -45,7 +45,7 @@
   * **Acuerdo 2025-01-20:** Se creará un workflow de *GitHub Actions* para ejecutar un linter al hacer *push* a `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
   * **Acuerdo 2025-01-21:** Se implementará un workflow de *GitHub Actions* para generar automáticamente un *tag* y una *release* con notas, siguiendo el versionado semántico, al hacer *push* a `main`.
   * **Acuerdo 2025-01-22:** Se definirá un workflow en *GitHub Actions* para ejecutar Codacy automáticamente ante cualquier *push* a las ramas `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
-
+  * **Acuerdo 2025-01-23:** Se definirá un workflow en *GitHub Actions* para asegurar que los mensajes de commit siguen Conventional Commits automáticamente ante cualquier *push* a las ramas `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`.
 
 ## ACTA 2025-02
 * **Asistentes:** todos los integrantes del equipo fitshub-2.
@@ -57,6 +57,33 @@
   * **Acuerdo 2025-02-05:** El responsable del WI [automatic recommendations](https://github.com/EGCETSII/uvlhub/issues/98) será Pablo Ferrería.
   * **Acuerdo 2025-02-06:** El responsable del WI [mailhog](https://github.com/EGCETSII/uvlhub/issues/95) será María Quirós.
   * **Acuerdo 2025-02-07:** El responsable del WI [upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) será Guillermo Rodríguez.
+
+
+## ACTA 2025-02
+* **Asistentes:** todos los integrantes del equipo fitshub-1.
+* **Acuerdos tomados**:
+  * **Acuerdo 2025-02-01:** Se realizarán los WIs [exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99), [create communities](https://github.com/EGCETSII/uvlhub/issues/74), [integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93), [two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89), [recover my password](https://github.com/EGCETSII/uvlhub/issues/82) y [admin roles](https://github.com/EGCETSII/uvlhub/issues/77).
+  * **Acuerdo 2025-02-02:** El responsable del WI [exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99) será Raúl Calero.
+  * **Acuerdo 2025-02-03:** El responsable del WI [create communities](https://github.com/EGCETSII/uvlhub/issues/74) será Miguel Prado.
+  * **Acuerdo 2025-02-04:** El responsable del WI [integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93) será Javier Arellano.
+  * **Acuerdo 2025-02-05:** El responsable del WI [two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89) será Aarón Jesús Acuña.
+  * **Acuerdo 2025-02-06:** El responsable del WI [recover my password](https://github.com/EGCETSII/uvlhub/issues/82) será Pablo Romero.
+  * **Acuerdo 2025-02-07:** El responsable del WI [admin roles](https://github.com/EGCETSII/uvlhub/issues/77) será Álvaro Barragán.
+
+## ACTA 2025-03
+* **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán. Del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
+* **Acuerdos tomados**:
+  * **Acuerdo 2025-03-01:** Los encargados de realizar los scripts de CI definidos en la primera reunión conjunta serán los **miembros del equipo fitshub-1**
+  * **Acuerdo 2025-03-02:** Se definirá un pre-commit que asegure que los mensajes de commits están redactados siguiendo Conventional Commits, será responsabilidad del equipo **fitshub-1**.
+  * **Acuerdo 2025-03-03:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta, así como de un nuevo script serán los **miembros del grupo fitshub-2.**
+  * **Acuerdo 2025-03-04:** Se definirá un nuevo workflow de _Github Actions_ en el que se enviarán notificaciones a un grupo de _Telegram_ cada vez que una acción finalice su ejecución con el resultado de la misma. El equipo **fitshub-2** se encargará de este workflow.
+  * **Acuerdo 2025-03-05:** Se definen inicialmente los siguientes niveles de prioridad para las incidencias: **Alta**, **Media** y **Baja** (de mayor a  menor prioridad).
+  * **Acuerdo 2025-03-06:** Se definen inicialmente los siguientes estados para las incidencias: **Pendiente** (no empezada), **En Progreso** (en ejecución), **Hecha** (finalizada).
+  * **Acuerdo 2025-03-07:** Se definen inicialmente las siguientes responsabilidades para las incidencias: **Comunes**, **Grupo 1** y **Grupo 2**. Esta asignación dependerá del equipo al que afecta la incidencia.
+  * **Acuerdo 2025-03-08:** Se definen inicialmente los siguientes tipos de incidencias: **Work Items** (WI), **Pipeline** (tareas relacionadas con el flujo de CI/CD) e **Incident** (bugs o incidencias).
+  * **Acuerdo 2025-03-09:** Se define como único rol inicial para la gestión de incidencias **"Developer"**, que corresponde a la persona que se hará cargo de la incidencia.
+  * **Acuerdo 2025-03-10:** Se acuerda que cada equipo realizará uno de los work items obligatorios, comunes para ambos equipos. En concreto, fitshub-1 realizará la implementación de **Fakenodo** y el fitshub-2 realizará la evolución de **UVLhub** a **Fitshub**.
+  * **Acuerdo 2025-03-11:** Cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo mediante los medios de comunicación acordados.
 
 ## ACTA 2025-03
 * **Asistentes:** todos los integrantes del equipo fitshub-2.
