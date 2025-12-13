@@ -69,7 +69,7 @@
   * **Acuerdo 2025-03-06:** Se definen inicialmente los siguientes estados para las incidencias: **Pendiente** (no empezada), **En Progreso** (en ejecución), **Hecha** (finalizada).
   * **Acuerdo 2025-03-07:** Se definen inicialmente las siguientes responsabilidades para las incidencias: **Comunes**, **Grupo 1** y **Grupo 2**. Esta asignación dependerá del equipo al que afecta la incidencia.
   * **Acuerdo 2025-03-08:** Se definen inicialmente los siguientes tipos de incidencias: **Work Items** (WI), **Pipeline** (tareas relacionadas con el flujo de CI/CD) e **Incident** (bugs o incidencias).
-  * **Acuerdo 2025-03-09:** Se definirán plantillas para cada tipo de incidencia. Esta tarea será responsabilidad del equipo fitshub-1.
+  * **Acuerdo 2025-03-09:** Se definirán plantillas para cada tipo de incidencia. Esta tarea será responsabilidad del equipo fitshub-2.
   * **Acuerdo 2025-03-10:** Se define como único rol inicial para la gestión de incidencias **"Developer"**, que corresponde a la persona que se hará cargo de la incidencia.
   * **Acuerdo 2025-03-11:** Se acuerda que cada equipo realizará uno de los work items obligatorios, comunes para ambos equipos. En concreto, fitshub-1 realizará la implementación de **Fakenodo** y el fitshub-2 realizará la evolución de **UVLhub** a **Fitshub**.
   * **Acuerdo 2025-03-12:** Cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo mediante los medios de comunicación acordados.
