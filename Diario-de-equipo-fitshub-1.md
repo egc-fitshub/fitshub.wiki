@@ -59,10 +59,9 @@
   * **Acuerdo 2025-02-07:** El responsable del WI [admin roles](https://github.com/EGCETSII/uvlhub/issues/77) será Álvaro Barragán.
 
 ## ACTA 2025-03
-* **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán, del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
+* **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán. Del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
 * **Acuerdos tomados**:
   * **Acuerdo 2025-03-01:** Los encargados de realizar los scripts de CI definidos en la primera reunión conjunta serán los **miembros del grupo fitshub-1**
-* **Acuerdos tomados**:
   * **Acuerdo 2025-03-02:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta serán los **miembros del grupo fitshub-2.**
   * **Acuerdo 2025-03-03:** Se definen inicialmente los siguientes niveles de prioridad para las incidencias: **Alta**, **Baja** y **Media**
   * **Acuerdo 2025-03-04:** Se definen inicialmente los siguientes estados para las incidencias: **Pendiente**, **En Progreso**, **Hecha**
