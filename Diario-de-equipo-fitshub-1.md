@@ -62,7 +62,7 @@
 * **Asistentes:** del grupo fitshub-1: Javier Arellano, Raúl Calero, Álvaro Barragán. Del grupo fitshub-2: María Quirós, Guillermo Rodríguez.
 * **Acuerdos tomados**:
   * **Acuerdo 2025-03-01:** Los encargados de realizar los scripts de CI definidos en la primera reunión conjunta serán los **miembros del grupo fitshub-1**
-  * **Acuerdo 2025-03-02:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta, así como de un nuevo script, _Telegram Notifications_, que enviará notificaciones de Telegram con el resultado de las Github Actions cada vez que se lance, serán los **miembros del grupo fitshub-2.**
+  * **Acuerdo 2025-03-02:** Los encargados de realizar los scripts de CD definidos en la primera reunión conjunta, así como de un nuevo script, _Telegram Notifications_, que enviará notificaciones de _Telegram_ con el resultado de las _Github Actions_ cada vez que se lancen, serán los **miembros del grupo fitshub-2.**
   * **Acuerdo 2025-03-03:** Se definen inicialmente los siguientes niveles de prioridad para las incidencias: **Alta**, **Baja** y **Media**
   * **Acuerdo 2025-03-04:** Se definen inicialmente los siguientes estados para las incidencias: **Pendiente**, **En Progreso**, **Hecha**
   * **Acuerdo 2025-03-05:** Se definen inicialmente las siguientes responsabilidades para las incidencias: **Comunes**, **Grupo 1**, **Grupo 2**
