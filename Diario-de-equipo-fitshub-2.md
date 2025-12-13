@@ -4,7 +4,7 @@
 * Curso escolar: 2025/2026
 * Asignatura: Evolución y gestión de la configuración
 
-## Miembros del grupo (en orden alfabético según apellido): 
+## Miembros del grupo: 
 * [Ferrería Hijón, Pablo](https://github.com/PFerreria)
 * [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros)
 * [Herrera Urbano, Daniel](https://github.com/daniherurb)
