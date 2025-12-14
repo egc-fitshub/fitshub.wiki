@@ -22,7 +22,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item | Dificu
 [Mora Pérez, Ignacio](https://github.com/IMora04) | HH | 25 | 875 | 7 | 4 | [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) | M |
 [Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 13 | 15 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
 [Rodríguez Narbona, Guillermo](https://github.com/grnln) | HH | 47 | 1102 | 12 | 7 | [Upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) | H |
-**TOTAL** | tHH  | 209 | 7831 | 55 | 36 | 6 | H (2)/M(2)/L(2) |
+**TOTAL** | tHH  | 209 | 7831 | 55 | 42 | 6 | H (2)/M(2)/L(2) |
 
 Para el análisis utilizamos la herramienta _GitStats_, con la que pudimos obtener información detallada sobre el número de commits y LoC. 
 
