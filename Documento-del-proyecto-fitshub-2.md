@@ -1,29 +1,124 @@
-El documento del proyecto debe ser un documento que sintetice los aspectos del proyecto elegido para su desarrollo con respecto a los temas vistos en clases. 
-Debe tener claramente identificados los nombres y apellidos de cada componente, grupo al que pertenecen (1, 2, o 3 mañana o tarde), curso académico, nombre del proyecto (seguir la política de nombres). Use este [[modelo de portada]] para el documento del proyecto y alójelo en su repositorio o en otro sitio accesible y que tenga posibilidad de verse el último momento de edicación. Puede usar el repositorio del proyecto usando para ello el lenguaje de [markdown](https://guides.github.com/features/mastering-markdown/) que ofrece github. En todo caso, debe ser un documento elaborado en formato [wiki]. 
-Será un documento presentado de manera profesional guardando la forma en los estilos y contenidos y con el máximo nivel de rigor académico y profesional.
-Tenga en cuenta los siguientes aspectos: 
-* Siempre diferencie claramente las secciones y subsecciones y para ello use etiquetas de encabezado como las que se disponen en los lenguajes tipo _markdown_
-# Apartados del documento 
-El documento del proyecto tendrá (al menos) que sintetizar los siguientes apartados:
+# fitshub-2
+
+* Grupo 2
+* Curso escolar: 2025/2026
+* Asignatura: Evolución y gestión de la configuración
+
+## Miembros del grupo: 
+* [Ferrería Hijón, Pablo](https://github.com/PFerreria)
+* [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros)
+* [Herrera Urbano, Daniel](https://github.com/daniherurb)
+* [Mora Pérez, Ignacio](https://github.com/IMora04)
+* [Quirós Quiroga, María](https://github.com/mquirosq)
+* [Rodríguez Narbona, Guillermo](https://github.com/grnln)
+
 ## Indicadores del proyecto
 
-(_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
-
-Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificultad
+Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- |  ------------- | 
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve | H (X)/M(Y)/L(Z) |
+[Ferrería Hijón, Pablo](https://github.com/PFerreria) | HH | 39 | 2710 | 9 | 6 | [Automatic Recommendations](https://github.com/EGCETSII/uvlhub/issues/98) | M |
+[Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros) | HH | 16 | 469 | 6 | 2 | [Embeddable badges](https://github.com/EGCETSII/uvlhub/issues/102) | L |
+[Herrera Urbano, Daniel](https://github.com/daniherurb) | HH | 33 | 462 | 8 | 8 | [Download counter](https://github.com/EGCETSII/uvlhub/issues/105) | L |
+[Mora Pérez, Ignacio](https://github.com/IMora04) | HH | 25 | 875 | 7 | 4 | [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) | M |
+[Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 15 | 9 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
+[Rodríguez Narbona, Guillermo](https://github.com/grnln) | HH | 47 | 1102 | 12 | 7 | [Upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) | H |
+**TOTAL** | tHH  | 209 | 7831 | 57 | 36 | 6 | H (2)/M(2)/L(2) |
 
-La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
-  * Horas: número de horas empleadas en el proyecto
-  * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
-  * LoC (líneas de código): solo contar las líneas producidas por el equipo y no las que ya existían o las que se producen al incluir código de terceros
-  * Test: solo contar los test realizados por el equipo nuevos
-  * Issues: solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
-  * Work Item: principal WI del que se ha hecho cargo el miembro del proyecto
-  * Dificultad: señalar el grado de dificultad en cada caso. Además, en los totales, poner cuántos se han hecho de cada grado de dificultad entre paréntesis. 
+Usando la libreria gitstats pudimos obtener toda la información de commits y LoC. Primero, ejecutamos el siguiente comando:
+
+```console
+gitstats -c commit_begin=d356ce7 . output
+```
+
+Correspondiendo a los commits hechos después del commit inicial ("commit_begin=d356ce7"). Esto es así debido a que un integrante del equipo, Guillermo Rodríguez Narbona, realizó el commit inicial, por lo que todas las líneas del proyecto plantilla le fueron atribuidas.
+
+<img width="1329" height="576" alt="imagen" src="https://github.com/user-attachments/assets/1d55e926-e0d9-4933-9fde-9dada9598717" />
+
+No obstante, debido a que otro de los miembros, Pablo Ferrería Guijón, realizó la tarea "Adapt to Fits", la cual requeria subir archivos ".fits" de prueba, sus lineas aumentaron en gran cantidad. Como no hizo commits previos a la subida de dichos archivos, ejecutamos el siguiente comando:
+
+```console
+gitstats -c commit_begin=1202f17 . output
+```
+
+De esta manera, se puede obtener todas sus LoC después de dicha tarea (a partir del commit con hash 1202f17).
+
+<img width="1329" height="576" alt="imagen" src="https://github.com/user-attachments/assets/d4b46b96-3980-411f-a2ce-f4dee8af7b0b" />
+
+Para averiguar el número de issues, se puede acceder al [Projects](https://github.com/orgs/egc-fitshub/projects/2/views/3) de la organización y filtrar por equipo y asignado. Por ejemplo, si quisieramos acceder al número de issues de la integrante María Quirós Quiroga, filtrariamos usando:
+```
+responsabilidad:"Grupo 2" assignee:mquirosq
+```
+
+Finalmente, se adjunta un listado de tests de los miembros del equipo:
+* daniherurb
+  * test_download_counter_exists()
+  * test_download_counter_increments()
+  * test_multiple_download_counter_increments()
+  * test_download_counter_not_negative()
+  * test_download_counter_set_to_zero()
+  * test_download_counter_rendering()
+  * test_trending_dataset()
+  * test_recommended_datasets()
+
+* mquirosq
+  * test_mailhog_via_compose()
+  * test_web_sends_mail()
+  * test_upload_one_zip_dataset()
+  * test_upload_multiple_zip_dataset()
+  * test_upload_folder_zip_dataset():
+  * test_upload_empty_zip_dataset()
+  * test_upload_from_github()
+  * test_mailhog_reacheable_from_docker_1()
+  * test_mailhog_shows_email_sent_1()
+  * test_mailhog_forgot_password_reset_link_works()
+  * test_upload_from_github_non_existing_repo()
+  * test_upload_from_github_invalid_repo()
+  * test_upload_from_github_empty_entry()
+  * test_connect_to_mailhog()
+  * test_forgot_password_mailhog()
+
+* grnln
+  * test_view_dataset()
+  * test_parse_fits_headers()
+  * test_zip_upload_single_fits()
+  * test_zip_upload_multiple_fits()
+  * test_zip_upload_no_fits()
+  * test_zip_upload_fits_in_folder()
+  * test_zip_upload_fits_in_folder_repeated_name()
+  * test_zip_upload_non_zip_file()
+  * test_zip_upload_multiple_files_repeated_name()
+  * upload_zip
+  * upload_non_zip_file
+  * pload_no_zip
+
+* IMora04
+  * test_github_upload_with_fits()
+  * test_github_upload_without_fits()
+  * test_github_upload_no_repo()
+  * test_github_upload_not_existing_repo()
+  * fetch_github_repo
+  * fetch_non_existing_github_repo
+  * fetch_no_github_repo
+
+* LuisGomezdeTerreros
+  * test_generate_json_badge_data()
+  * test_badge
+  * test_client_forTrending()
+  * test_trending_datasets_order()
+  * test_trending_datasets_limit_parameter()
+  * ensure_generation_json_badge_data()
+
+* PFerreria
+  * test_parse_fits_headers()
+  * test_get_image_from_fits_headers_generates_png()
+  * test_get_image_from_fits_headers_invalid_file_raises()
+  * test_client_for_communities()
+  * test_recommendations_with_pending_communities()
+  * test_recommendations_with_rejected_communities()
+  * test_recommendations_combined_scoring()
+  * test_recommendations_no_doi_excluded()
+  * test_recommendations_empty_when_no_candidates()
+
 
 ## Integración con otros equipos
 Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
