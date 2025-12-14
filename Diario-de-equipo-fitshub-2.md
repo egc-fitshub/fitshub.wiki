@@ -13,11 +13,11 @@
 * [Rodríguez Narbona, Guillermo](https://github.com/grnln)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 5
+* Total de reuniones: 4
 * Total de reuniones presenciales: 1
-* Total de reuniones virtuales: 4
+* Total de reuniones virtuales: 3
 * Total de tiempo empleado en reuniones presenciales: 1 hora
-* Total de tiempo empleado en reuniones virtuales: 1.45 (la común)
+* Total de tiempo empleado en reuniones virtuales: 3 horas
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2025-01
@@ -74,9 +74,7 @@
   * **Acuerdo 2025-03-11:** Se acuerda que cada equipo realizará uno de los work items obligatorios, comunes para ambos equipos. En concreto, fitshub-1 realizará la implementación de **Fakenodo** y el fitshub-2 realizará la evolución de **UVLhub** a **Fitshub**.
   * **Acuerdo 2025-03-12:** Cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo mediante los medios de comunicación acordados.
 
-## ACTA 2025-03
+## ACTA 2025-04
 * **Asistentes:** todos los integrantes del equipo fitshub-2.
 * **Acuerdos tomados**:
-  * **Acuerdo 2025-03-01:** redacción del acuerdo
-  * ..
-  * **Acuerdo 2025-03-NN:** redacción del acuerdo
+  * **Acuerdo 2025-04-01:** El cambio a realizar en el M3 será implementar un filtro para considerar o no las descargas en las recomendaciones.
