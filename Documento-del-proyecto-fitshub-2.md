@@ -24,17 +24,19 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item | Dificu
 [Rodríguez Narbona, Guillermo](https://github.com/grnln) | HH | 47 | 1102 | 12 | 7 | [Upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) | H |
 **TOTAL** | tHH  | 209 | 7831 | 57 | 36 | 6 | H (2)/M(2)/L(2) |
 
-Usando la libreria gitstats pudimos obtener toda la información de commits y LoC. Primero, ejecutamos el siguiente comando:
+Para el análisis utilizamos la herramienta _GitStats_, con la que pudimos obtener información detallada sobre el número de commits y LoC. 
+
+Primero, ejecutamos el siguiente comando:
 
 ```console
 gitstats -c commit_begin=d356ce7 . output
 ```
 
-Correspondiendo a los commits hechos después del commit inicial ("commit_begin=d356ce7"). Esto es así debido a que un integrante del equipo, Guillermo Rodríguez Narbona, realizó el commit inicial, por lo que todas las líneas del proyecto plantilla le fueron atribuidas.
+Este comando limita el análisis a los commit realizados a partir del commit posterior al inicial ("commit_begin=d356ce7"). Esto se ha hecho así debido a que un integrante del equipo, Guillermo Rodríguez Narbona, realizó el commit inicial, por lo que todas las líneas del proyecto plantilla le fueron atribuidas y las estadísticas predeterminadas no reflejaban correctamente las contribuciones del equipo.
 
 <img width="1329" height="576" alt="imagen" src="https://github.com/user-attachments/assets/1d55e926-e0d9-4933-9fde-9dada9598717" />
 
-No obstante, debido a que otro de los miembros, Pablo Ferrería Guijón, realizó la tarea "Adapt to Fits", la cual requeria subir archivos ".fits" de prueba, sus lineas aumentaron en gran cantidad. Como no hizo commits previos a la subida de dichos archivos, ejecutamos el siguiente comando:
+No obstante, debido a que otro de los miembros, Pablo Ferrería Guijón, realizó la tarea "Adapt to Fits", la cual requeria subir archivos  con extensión _.fits_ de prueba, sus lineas aumentaron en gran cantidad. Debido a que no hizo commits previos a la subida de dichos archivos, ejecutamos el siguiente comando para aislar sus métricas:
 
 ```console
 gitstats -c commit_begin=1202f17 . output
@@ -44,12 +46,12 @@ De esta manera, se puede obtener todas sus LoC después de dicha tarea (a partir
 
 <img width="1329" height="576" alt="imagen" src="https://github.com/user-attachments/assets/d4b46b96-3980-411f-a2ce-f4dee8af7b0b" />
 
-Para averiguar el número de issues, se puede acceder al [Projects](https://github.com/orgs/egc-fitshub/projects/2/views/3) de la organización y filtrar por equipo y asignado. Por ejemplo, si quisieramos acceder al número de issues de la integrante María Quirós Quiroga, filtrariamos usando:
+Para averiguar el número de issues, se puede acceder a través del apartado [Projects](https://github.com/orgs/egc-fitshub/projects/2/views/3) de la organización en GitHub y filtrar por equipo y asignado. Por ejemplo, si quisieramos acceder a las issues de la integrante María Quirós Quiroga, filtrariamos usando:
 ```
 responsabilidad:"Grupo 2" assignee:mquirosq
 ```
 
-Finalmente, se adjunta un listado de tests de los miembros del equipo:
+Finalmente, se adjunta un listado con los nuevos tests implementados por cada uno de los miembros del equipo:
 * daniherurb
   * test_download_counter_exists()
   * test_download_counter_increments()
