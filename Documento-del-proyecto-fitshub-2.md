@@ -20,7 +20,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item | Dificu
 [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros) | HH | 16 | 469 | 6 | 2 | [Embeddable badges](https://github.com/EGCETSII/uvlhub/issues/102) | L |
 [Herrera Urbano, Daniel](https://github.com/daniherurb) | HH | 33 | 462 | 8 | 8 | [Download counter](https://github.com/EGCETSII/uvlhub/issues/105) | L |
 [Mora Pérez, Ignacio](https://github.com/IMora04) | HH | 25 | 875 | 7 | 4 | [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) | M |
-[Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 13 | 9 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
+[Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 13 | 15 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
 [Rodríguez Narbona, Guillermo](https://github.com/grnln) | HH | 47 | 1102 | 12 | 7 | [Upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) | H |
 **TOTAL** | tHH  | 209 | 7831 | 55 | 36 | 6 | H (2)/M(2)/L(2) |
 
