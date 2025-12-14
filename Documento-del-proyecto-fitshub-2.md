@@ -20,9 +20,9 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item | Dificu
 [Gómez de Terreros Oramas, Luis](https://github.com/LuisGomezdeTerreros) | HH | 16 | 469 | 6 | 2 | [Embeddable badges](https://github.com/EGCETSII/uvlhub/issues/102) | L |
 [Herrera Urbano, Daniel](https://github.com/daniherurb) | HH | 33 | 462 | 8 | 8 | [Download counter](https://github.com/EGCETSII/uvlhub/issues/105) | L |
 [Mora Pérez, Ignacio](https://github.com/IMora04) | HH | 25 | 875 | 7 | 4 | [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) | M |
-[Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 15 | 9 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
+[Quirós Quiroga, María](https://github.com/mquirosq) | HH | 49 | 2213 | 13 | 9 | [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) | H |
 [Rodríguez Narbona, Guillermo](https://github.com/grnln) | HH | 47 | 1102 | 12 | 7 | [Upload from Github or ZIP](https://github.com/EGCETSII/uvlhub/issues/70) | H |
-**TOTAL** | tHH  | 209 | 7831 | 57 | 36 | 6 | H (2)/M(2)/L(2) |
+**TOTAL** | tHH  | 209 | 7831 | 55 | 36 | 6 | H (2)/M(2)/L(2) |
 
 Para el análisis utilizamos la herramienta _GitStats_, con la que pudimos obtener información detallada sobre el número de commits y LoC. 
 
@@ -63,15 +63,13 @@ Finalmente, se adjunta un listado con los nuevos tests implementados por cada un
   * test_recommended_datasets()
 
 * mquirosq
-  * test_mailhog_via_compose()
-  * test_web_sends_mail()
   * test_upload_one_zip_dataset()
   * test_upload_multiple_zip_dataset()
-  * test_upload_folder_zip_dataset():
+  * test_upload_folder_zip_dataset()
   * test_upload_empty_zip_dataset()
   * test_upload_from_github()
-  * test_mailhog_reacheable_from_docker_1()
-  * test_mailhog_shows_email_sent_1()
+  * test_mailhog_reacheable_from_docker()
+  * test_mailhog_shows_email_sent()
   * test_mailhog_forgot_password_reset_link_works()
   * test_upload_from_github_non_existing_repo()
   * test_upload_from_github_invalid_repo()
@@ -91,7 +89,7 @@ Finalmente, se adjunta un listado con los nuevos tests implementados por cada un
   * test_zip_upload_multiple_files_repeated_name()
   * upload_zip
   * upload_non_zip_file
-  * pload_no_zip
+  * upload_no_zip
 
 * IMora04
   * test_github_upload_with_fits()
