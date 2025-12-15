@@ -164,7 +164,9 @@ Todos los cambios referentes a la moderación de comunidades es exclusivo para l
 
 #### Doble factor de autenticación:
 
+Para el desarrollo de este módulo, se implementó una capa adicional de seguridad en el proceso de inicio de sesión mediante la integración de las librerías pyotp y qrcode. Se modificó el flujo de autenticación del servicio auth para interceptar el login tradicional. Tras verificar las credenciales, el sistema comprueba si el usuario tiene habilitada la verificación en dos pasos en su perfil.
 
+La funcionalidad distingue dos estados: configuración inicial y validación recurrente. Si el usuario tiene el 2FA activo pero no configurado, el sistema genera un secreto único y presenta un código QR en pantalla para ser escaneado por una aplicación de autenticación (como Google Authenticator). Tras verificar el primer código ingresado, el token se almacena de forma persistente en la base de datos. Para los inicios de sesión posteriores, se requiere obligatoriamente el código TOTP (Time-based One-Time Password) obtenido en base al token almacenado en la base de datos, gestionando el estado intermedio mediante variables de sesión temporales para asegurar que el proceso se completa correctamente y no se puede iniciar sesión tratando de evitar la verificación 2FA.
 
 ## Visión global del proceso de desarrollo 
 ### Entorno de desarrollo
