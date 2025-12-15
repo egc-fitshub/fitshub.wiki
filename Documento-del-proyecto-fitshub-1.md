@@ -156,7 +156,7 @@ git push
 
 ---
 
-###7. Proceso de merge
+### 7. Proceso de merge
 
 #### Merge a `trunk-g1`
 
