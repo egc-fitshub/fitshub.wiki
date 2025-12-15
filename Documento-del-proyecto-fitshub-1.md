@@ -111,6 +111,7 @@ Para el desarrollo de este módulo, se comenzó haciendo modificaciones en el m�
 Este cambio se puede observar en la pantalla de explore, donde se ha añadido un desplegable que muestra todas las comunidades junto a su logo. Cuando se selecciona una de estas comunidades, se listarán únicamente aquellos datasets, y sus respectivos archivos, que hayan sido aceptados por esa comunidad.
 
 #### Gestión de roles por el administrador:
+Para el desarrollo se este módulo, se hicieron modificaciones en el modelo de user para añadir un enumerado con los distintos roles descritos. Para este WI, el administrador es el encargado de la gestión de los roles de los usuarios pudiendo otorgarles el rol de curator, user o admin. El cuarto rol, guest, se contempla para los usuarios que no están loggeados en fitshub. A cada uno de los roles se le otorgan distintos permisos a lo largo de la aplicación, siendo los curators los que pueden administrar las comunidades y los administradores que pueden realizar lo mismo así como ver todos los usuarios para actualizar sus roles 
 
 #### Creación de comunidades:
 
