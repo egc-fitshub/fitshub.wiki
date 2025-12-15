@@ -410,7 +410,13 @@ En cuanto a la gestión del cambio, para la creación de issues se han estableci
 
 Una vez creada, en el tablero de Github Projects se les asigna un estado (Pendiente, En progreso, Hecho), una responsabilidad (dependiendo del equipo al que afecta la issue) y una prioridad (alta, media o baja). Adicionalmente, asignamos un issue padre si se trata de una subtarea de un issue mayor. Finalmente, se le asigna a uno de los miembros de los equipos.
 
-El proyecto se puede correr en local, Docker o Vagrant. Esto se puede hacer de forma sencilla usando el comando python -m run.  Adicionalmente, el proyecto está desplegado en _Render_. La rama `main` está desplegada en producción, mientras que `trunk-g1`, `trunk-g2` e `integration-trunk` están desplegados en desarrollo.
+El proyecto se puede correr en local, Docker o Vagrant. Esto se puede hacer de forma sencilla usando el comando:
+
+```
+python -m run
+```
+
+Adicionalmente, el proyecto está desplegado en _Render_. La rama `main` está desplegada en producción, mientras que `trunk-g1`, `trunk-g2` e `integration-trunk` están desplegados en desarrollo.
 
 
 ### Ejercicio de propuesta de cambio
