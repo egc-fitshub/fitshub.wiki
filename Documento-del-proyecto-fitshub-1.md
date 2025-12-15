@@ -111,8 +111,7 @@ Para el desarrollo de este módulo, se partió usando la referencia del código 
 
 ### 1. Introducción
 
-En este documento se describe el flujo de trabajo que se seguirá en el proyecto para gestionar **cualquier tipo de cambio**, independientemente de su tamaño o complejidad. Este flujo se basa en el uso de **Git** para el control de versiones, un **tablero kanban** para el seguimiento de tareas y un **esquema de ramas** que permite integrar los cambios de forma progresiva hasta llegar a la rama principal.
-
+En este documento se describe el flujo de trabajo que se seguirá en el proyecto para gestionar **cualquier tipo de cambio**, independientemente de su tamaño o complejidad. Este flujo se basa en el uso de **Git** para el control de versiones, un **tablero kanban** para el seguimiento y la asignación de tareas. Con respecto a las ramas, seguimos una variación del EGCFlow para la metodología de ramas para considerar la integración entre los dos equipos fitshub en un único repositorio. Cada equipo cuenta con un trunk, trunk-g1 y trunk-g2, donde se integra el trabajo de sus miembros. En integration-trunk se integra el contenido de los trunks individuales antes de subirlo a main. En main se encuentra el código que se presenta para los milestones. Adicionalmente se usan ramas feature-task con el formato ft/nombre y ramas bug fix con el formato bf/nombre.
 El objetivo principal de este flujo es evitar conflictos, asegurar que los cambios funcionan correctamente antes de llegar a producción y facilitar el trabajo en equipo.
 
 ---
