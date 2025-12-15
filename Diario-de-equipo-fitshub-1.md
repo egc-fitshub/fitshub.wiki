@@ -79,4 +79,4 @@
 ## ACTA 2025-04
 * **Asistentes:** todos los integrantes del equipo fitshub-1.
 * **Acuerdos tomados**:
-  * **Acuerdo 2025-04-01:** Se acuerda que la propuesta de cambio para la defensa del M3 será la siguiente: Añadir en la pantalla de mi perfil un indicador visual de si un usuario tiene la autenticación de doble factor activada.
+  * **Acuerdo 2025-04-01:** Se acuerda que la propuesta de cambio para la defensa del M3 será la siguiente: Añadir en la pantalla de mi perfil un indicador visual de si un usuario tiene la autenticación de doble factor activada, así como un indicador del rol asignado de ese usuario.
