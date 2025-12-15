@@ -50,8 +50,8 @@ Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las ve
 
 Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información relevante. Los campos que añadiremos serán:
 
-* **Rol del usuario**, ya que hemos realizado el WI [[Work Item- Admin Roles](https://github.com/egc-fitshub/fitshub/issues/14)](https://github.com/egc-fitshub/fitshub/issues/14).
-* **Estado de la autenticación en dos pasos (2FA)**, ya que realizamos el WI [[Work Item- Two-factor authentication (2FA)](https://github.com/egc-fitshub/fitshub/issues/9)](https://github.com/egc-fitshub/fitshub/issues/9).
+* **Rol del usuario**, ya que hemos realizado el WI [Work Item- Admin Roles](https://github.com/egc-fitshub/fitshub/issues/14).
+* **Estado de la autenticación en dos pasos (2FA)**, ya que realizamos el WI [Work Item- Two-factor authentication (2FA)](https://github.com/egc-fitshub/fitshub/issues/9).
 
 Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
 
@@ -119,7 +119,7 @@ return render_template(
 
 #### Frontend
 
-* Modificaremos `summary.html`, para reflejar los cambios que hemos realizado, en concreto queremos que muestre:
+Modificaremos `summary.html`, para reflejar los cambios que hemos realizado, en concreto queremos que muestre:
 * Rol del usuario
 * Estado del 2FA
 ```html
