@@ -281,7 +281,7 @@ En el caso del proyecto FitsHub, al haberse sustituido la integración con Zenod
 
 ### Cambios desarrollados para el proyecto
 Los cambios desarrollados para el proyecto FitsHub por el grupo FitsHub-G2 son los siguientes:
-- Conversión del proyecto UVLHub al proyecto FitsHub (el cambio obligatorio de implementación de FakeNodo fue realizado por el grupo FitsHub-G1).
+- Conversión del proyecto UVLHub al proyecto FitsHub (el cambio obligatorio de implementación de FakeNodo fue realizado por el grupo FitsHub-1).
 - Implementación de la funcionalidad de contador de descargas para datasets.
 - Integración con Mailhog para emplearlo como contenedor de emails en el entorno de desarrollo.
 - Recomendaciones automáticas de datasets (incluyendo por comunidad).
