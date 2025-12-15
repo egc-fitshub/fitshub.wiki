@@ -122,7 +122,7 @@ Finalmente, se adjunta un listado con los nuevos tests implementados por cada un
 ## Integración con otros equipos 
 * [fitshub-2](https://github.com/orgs/egc-fitshub/teams/group-1) - Esta integración ha consistido principalmente en:
   * Cada equipo realizó uno de los Work Items obligatorios: fitshub-1 implementó [Fakenodo](https://github.com/EGCETSII/uvlhub/issues/103), mientras que fitshub-2 implementó la [migración de UVLhub a Fitshub](https://github.com/EGCETSII/uvlhub/issues/104). Estos cambios tuvieron que integrarse el uno con el otro.
-  * Integración de la funcionalidad de [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) (elaborada por fitshub-2) con el envío de emails de [recuperación de contraseña](https://github.com/EGCETSII/uvlhub/issues/82) (elaborado por fitshub-1)
+  * Integración de la funcionalidad de [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) (elaborada por fitshub-2) con el envío de emails de [recuperación de contraseña](https://github.com/EGCETSII/uvlhub/issues/82) (elaborado por fitshub-1).
   * Se hizo uso de las [comunidades](https://github.com/EGCETSII/uvlhub/issues/99) implementadas por fitshub-1 para los algoritmos de priorización de [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) y [Automatic Recommendations](https://github.com/EGCETSII/uvlhub/issues/98) de fitshub-1.
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
