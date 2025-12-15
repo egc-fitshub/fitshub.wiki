@@ -45,10 +45,8 @@ Se explicará el sistema desarrollado desde un punto de vista funcional y arquit
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
+
 ### Ejercicio de propuesta de cambio
-
-Ejercicio de propuesta de cambio
-
 
 Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información relevante. Los campos que añadiremos serán:
 
@@ -59,7 +57,7 @@ Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
 
 ---
 
-# 1. Creación de la issue
+#### 1. Creación de la issue
 
 Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la plantilla de **ENHANCEMENTS**. En dicha plantilla añadiremos:
 
@@ -73,7 +71,7 @@ Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la
 
 ---
 
-# 2. Preparación del entorno
+#### 2. Preparación del entorno
 
 Segundo, abriremos un terminal en el directorio del proyecto y aplicaremos los siguientes comandos:
 
@@ -158,7 +156,7 @@ git push
 
 ---
 
-## 7. Proceso de merge
+7. Proceso de merge
 
 ### Merge a `trunk-g1`
 
@@ -189,8 +187,7 @@ git push
 ```
 
 ---
-
-## 8. Limpieza final
+8. Limpieza final
 
 Una vez la modificación haya sido exitosa, eliminaremos la rama de feature:
 
