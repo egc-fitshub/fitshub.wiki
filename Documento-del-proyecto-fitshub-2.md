@@ -294,8 +294,7 @@ De forma adicional, se han realizado los siguientes añadidos al proyecto:
 - Implementación de un sistema de visualización de archivos FITS mediante la integración con AstroPy.
 - Desarrollo de un script que permita ejecutar fácilmente el proyecto en múltiples entornos.
 
-## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
+## Visión global del proceso de desarrollo
 ### Entorno de desarrollo
 
 En esta sección se describen las **tecnologías y herramientas utilizadas** durante el desarrollo de FitsHub, con el fin de proporcionar una visión general del entorno técnico en el que se ha implementado la aplicación.
