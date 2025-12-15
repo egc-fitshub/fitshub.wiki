@@ -36,7 +36,7 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
 El equipo fitshub-1 se ha coordinado con el equipo fitshub-2 
 * [fitshub-2](https://github.com/orgs/egc-fitshub/teams/group-2): La integración entre ambos equipos ha consistido en la integración de Mailhog (fitshub-2) con el envío de e-mails de recuperación de contraseña (fitshub-1), así como de la división de los WIs obligatorios, siendo fakenodo responsabilidad de fitshub-1 y la migración de UVLHub a FITSHub de fitshub-2. Estos WIs tuvieron que integrarse entre sí. Finalmente, se hizo uso de las comunidades (fitshub-g1) para priorizar los datasets en los WIs Trending Datasets y Recomendaciones Automáticas (fitshub-g2)
 
-## Resumen ejecutivo (800 palabras aproximadamente)
+## Resumen ejecutivo
 
 **fitshub** es una plataforma colaborativa y un repositorio de modelos en formato **FITS (Flexible Image Transport System)**, diseñada específicamente para su uso en bases de datos astronómicas. La elección del formato FITS se debe a que es el estándar en astronomía para el almacenamiento, transmisión y procesamiento de datos científicos, ya que permite manejar estructuras multidimensionales complejas y almacenar metadatos detallados, como información fotométrica, espacial y de calibración instrumental.
 
