@@ -13,11 +13,11 @@
 * [Romero Gómez, Pablo](https://github.com/TachoPablo2)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: TBD
+* Total de reuniones: 4
 * Total de reuniones presenciales: 1
-* Total de reuniones virtuales: TBD
+* Total de reuniones virtuales: 3
 * Total de tiempo empleado en reuniones presenciales: 1 hora
-* Total de tiempo empleado en reuniones virtuales: TBD
+* Total de tiempo empleado en reuniones virtuales: 3 horas 45 minutos
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2025-01
@@ -75,3 +75,8 @@
   * **Acuerdo 2025-03-10:** Se define como único rol inicial para la gestión de incidencias **"Developer"**, que corresponde a la persona que se hará cargo de la incidencia.
   * **Acuerdo 2025-03-11:** Se acuerda que cada equipo realizará uno de los work items obligatorios, comunes para ambos equipos. En concreto, fitshub-1 realizará la implementación de **Fakenodo** y el fitshub-2 realizará la evolución de **UVLhub** a **Fitshub**.
   * **Acuerdo 2025-03-12:** Cada vez que algún equipo suba cambios a `integration-trunk` avisará a todos los miembros de ambos equipos para facilitar el desarrollo mediante los medios de comunicación acordados.
+
+## ACTA 2025-04
+* **Asistentes:** todos los integrantes del equipo fitshub-1.
+* **Acuerdos tomados**:
+  * **Acuerdo 2025-04-01:** Se acuerda que la propuesta de cambio para la defensa del M3 será la siguiente: Añadir en la pantalla de mi perfil un indicador visual de si un usuario tiene la autenticación de doble factor activada.
