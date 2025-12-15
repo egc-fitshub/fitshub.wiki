@@ -98,13 +98,17 @@ La recuperación de contraseña permite al usuario solicitar un enlace de restab
 
 El enlace apunta a `GET/POST/reset-password/<token> `donde, tras verificar el token y la validez temporal, el usuario establece una nueva contraseña y queda autenticado para seguir usando la plataforma. 
 
-#### Exploración por comunidades:
-
 #### Integración de Elasticsearch en la búsqueda:
 
 Para el desarrollo de este módulo, se partió usando la referencia del código fuente proporcionado por la distribución oficial de [UVLHub](https://github.com/diverso-lab/uvlhub) (bajo licencia LGPL v3), para la configuración de la comunicación con el motor de búsqueda y las funciones necesarias para realizar el indexado de los datos iniciales. Se crearon y refinaron los algoritmos de indexado y búsqueda, permitiendo consultas anidadas para la obtención de resultados más certeros sobre la información de los autores de los datasets, así como por nombre, descripción, fecha, *PublicationType* o tags, entre otros atributos, así como la interfaz de usuario dinámica para la obtención de resultados. Se modificó también el módulo `dataset` para indexar los datasets al subirlos, haciéndolos visibles para el algoritmo de búsqueda. 
 
  Se aseguró la interoperabilidad de la funcionalidad en distintos entornos de desarrollo (entornos locales, en Docker y Vagrant). Se modificó además el script de entrypoint para el desarrollo, haciendo que el indexado de los datos iniciales se produjese al levantar los contenedores. Además, se documentaron las instrucciones necesarias para levantar la instancia de ElasticSearch en entornos locales, necesarias para el funcionamiento de la aplicación, en el README.MD del proyecto. 
+
+#### Exploración por comunidades:
+
+Para el desarrollo de este módulo, se comenzó haciendo modificaciones en el módulo `explore`, incluyendo el campo de comunidades en la pantalla correspondiente y, en la primera versión, realizando el filtrado tras realizar la búsqueda indexada con ElasticSearch. Sin embargo, se observó que esto podría causar problemas con mayores cantidades de datos, dejando resultados correctos fuera del filtro. Por ello, se decidió implementar la búsqueda por comunidades dentro de ElasticSearch, para ello, se indexó la asociación entre dataset y comunidades, sólo si está aceptada.
+
+Este cambio se puede observar en la pantalla de explore, donde se ha añadido un desplegable que muestra todas las comunidades junto a su logo. Cuando se selecciona una de estas comunidades, se listarán únicamente aquellos datasets, y sus respectivos archivos, que hayan sido aceptados por esa comunidad.
 
 #### Gestión de roles por el administrador:
 
