@@ -46,7 +46,7 @@ Debe dar una visión general del proceso que ha seguido enlazándolo con las her
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 
-### Ejercicio de propuesta de cambio
+## Ejercicio de propuesta de cambio
 
 Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información relevante. Los campos que añadiremos serán:
 
@@ -57,7 +57,7 @@ Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
 
 ---
 
-#### 1. Creación de la issue
+### 1. Creación de la issue
 
 Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la plantilla de **ENHANCEMENTS**. En dicha plantilla añadiremos:
 
@@ -71,11 +71,11 @@ Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la
 
 ---
 
-#### 2. Preparación del entorno
+### 2. Preparación del entorno
 
 Segundo, abriremos un terminal en el directorio del proyecto y aplicaremos los siguientes comandos:
 
-### Comprobar la rama actual
+#### Comprobar la rama actual
 
 ```bash
 git branch
@@ -87,7 +87,7 @@ En caso de no estar en la rama `trunk-g1`, aplicaremos:
 git checkout trunk-g1
 ```
 
-### Crear una nueva rama
+#### Crear una nueva rama
 
 ```bash
 git checkout -b ft/enhance_profile_summary
@@ -97,14 +97,14 @@ Luego, en el tablero kanban, moveremos la issue al estado **“En progreso”**.
 
 ---
 
-## 3. Implementación de cambios
+### 3. Implementación de cambios
 
-### Backend
+#### Backend
 
 * Añadir en el apartado de **rutas** una nueva variable que registre el estado del **2FA**.
 * Añadir esta variable a los valores que la ruta envía al **frontend**.
 
-### Frontend
+#### Frontend
 
 * Añadir **dos líneas**, una por cada nuevo campo, para que se muestren:
 
@@ -115,7 +115,7 @@ Luego, en el tablero kanban, moveremos la issue al estado **“En progreso”**.
 
 ---
 
-## 4. Verificación y formateo
+### 4. Verificación y formateo
 
 Pondremos en funcionamiento el proyecto y comprobaremos que todo funciona correctamente visualizando los dos nuevos campos.
 
@@ -128,7 +128,7 @@ ruff format
 
 ---
 
-## 5. Commit de los cambios
+### 5. Commit de los cambios
 
 Realizamos el commit en la rama:
 
@@ -139,7 +139,7 @@ git commit -m "mensaje (debe seguir conventional commits)"
 
 ---
 
-## 6. Actualización y ejecución de tests
+### 6. Actualización y ejecución de tests
 
 * Modificaremos el **test de profile** necesario para que se ajuste al nuevo número de parámetros.
 * Ejecutaremos los tests con:
@@ -156,9 +156,9 @@ git push
 
 ---
 
-7. Proceso de merge
+###7. Proceso de merge
 
-### Merge a `trunk-g1`
+#### Merge a `trunk-g1`
 
 ```bash
 git checkout trunk-g1
@@ -168,7 +168,7 @@ git push
 
 En este punto, comprobaremos que todas las **GitHub Actions** pasan correctamente y marcaremos la tarea como **hecha**.
 
-### Merge a `integration-trunk`
+#### Merge a `integration-trunk`
 
 ```bash
 git checkout integration-trunk
@@ -178,7 +178,7 @@ git push
 
 > Se vuelven a ejecutar las GitHub Actions.
 
-### Merge a `main`
+#### Merge a `main`
 
 ```bash
 git checkout main
@@ -187,12 +187,12 @@ git push
 ```
 
 ---
-8. Limpieza final
+### 8. Limpieza final
 
 Una vez la modificación haya sido exitosa, eliminaremos la rama de feature:
 
 ```bash
 git branch -d ft/enhance_profile_summary
 ```
-### Conclusiones y trabajo futuro
+## Conclusiones y trabajo futuro
 Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
