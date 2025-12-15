@@ -504,7 +504,7 @@ git commit -m "mensaje (debe seguir conventional commits)"
 
 ### 6. Actualización y ejecución de tests
 
-En este caso, no es necesario modificar ningún test, solo ejecutaremos los antiguos 
+En este caso, no es necesario modificar ningún test, solo ejecutaremos los ya existentes
 
 ### 7. Proceso de merge
 
