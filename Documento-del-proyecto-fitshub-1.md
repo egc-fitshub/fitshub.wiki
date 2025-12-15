@@ -59,7 +59,7 @@ Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
 
 ---
 
-## 1. Creación de la issue
+# 1. Creación de la issue
 
 Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la plantilla de **ENHANCEMENTS**. En dicha plantilla añadiremos:
 
@@ -73,7 +73,7 @@ Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la
 
 ---
 
-## 2. Preparación del entorno
+# 2. Preparación del entorno
 
 Segundo, abriremos un terminal en el directorio del proyecto y aplicaremos los siguientes comandos:
 
