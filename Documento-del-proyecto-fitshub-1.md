@@ -131,7 +131,7 @@ En este documento se describe el flujo de trabajo que se seguirá en el proyecto
 Con respecto a las ramas, seguimos una variación del EGCFlow para la metodología de ramas para considerar la integración entre los dos equipos fitshub en un único repositorio. Cada equipo cuenta con un trunk, trunk-g1 y trunk-g2, donde se integra el trabajo de sus miembros. En integration-trunk se integra el contenido de los trunks individuales antes de subirlo a main. En main se encuentra el código que se presenta para los milestones. Adicionalmente se usan ramas feature-task con el formato ft/nombre y ramas bug fix con el formato bf/nombre.
 El objetivo principal de este flujo es evitar conflictos, asegurar que los cambios funcionan correctamente antes de llegar a producción y facilitar el trabajo en equipo.
 
-<img width="1920" height="720" alt="main (2)" src="https://github.com/user-attachments/assets/eadf2a09-fcd2-449a-9d99-15f3fd2759f0" />
+<img width="1920" height="700" alt="main (2)" src="https://github.com/user-attachments/assets/eadf2a09-fcd2-449a-9d99-15f3fd2759f0" />
 
 
 ---
