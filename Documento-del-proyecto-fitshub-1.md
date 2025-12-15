@@ -17,22 +17,35 @@
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificultad
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- |  ------------- | 
-[Acuña Bellido, Aarón Jesús](https://github.com/aaronacuuna) | HH | 28 | 1290 | ZZ | 5 |[two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89) | H |
-[Arellano López, Javier](https://github.com/javiarellanoo) | HH | 39 | 3375 | ZZ |15|[integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93)| H |
+[Acuña Bellido, Aarón Jesús](https://github.com/aaronacuuna) | HH | 28 | 1290 | 13 | 5 |[two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89) | H |
+[Arellano López, Javier](https://github.com/javiarellanoo) | HH | 39 | 3375 | 49 |15|[integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93)| H |
 [Barragán Bernal, Álvaro](https://github.com/AlvaroBarragan) | HH | 27| 1168 | 72 | 6 | [admin roles](https://github.com/EGCETSII/uvlhub/issues/77)| M |
 [Calero Capote, Raúl](https://github.com/RauruGW) | HH | 21 | 727 | 14 | 6 |[exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99) | M |
 [Prado Jiménez, Miguel](https://github.com/mpradoj04) | HH | 30 | 2709 | 11 | 5 |[create communities](https://github.com/EGCETSII/uvlhub/issues/74) | L |
-[Romero Gómez, Pablo](https://github.com/TachoPablo2) | HH | 22 | 1546 | ZZ | 5 | [recover my password](https://github.com/EGCETSII/uvlhub/issues/82)| L |
-**TOTAL** | tHH  | 167 | 10815 | tZZ | 42 | 6 | H (2)/M(2)/L(2) |
+[Romero Gómez, Pablo](https://github.com/TachoPablo2) | HH | 22 | 1546 | 27 | 5 | [recover my password](https://github.com/EGCETSII/uvlhub/issues/82)| L |
+**TOTAL** | tHH  | 167 | 10815 | 186 | 42 | 6 | H (2)/M(2)/L(2) |
 
-La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
-  * Horas: número de horas empleadas en el proyecto
-  * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
-  * LoC (líneas de código): solo contar las líneas producidas por el equipo y no las que ya existían o las que se producen al incluir código de terceros
-  * Test: solo contar los test realizados por el equipo nuevos
-  * Issues: solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
-  * Work Item: principal WI del que se ha hecho cargo el miembro del proyecto
-  * Dificultad: señalar el grado de dificultad en cada caso. Además, en los totales, poner cuántos se han hecho de cada grado de dificultad entre paréntesis. 
+Lamentablemente, no hemos insertado un desglose de las horas puesto que no han sido contabilizadas durante la ejecución del proyecto y una estimación resultaría irregular e incierta.
+
+Para el análisis utilizamos la herramienta _GitStats_, con la que pudimos obtener información detallada sobre el número de commits y LoC. 
+
+Primero, ejecutamos el siguiente comando:
+
+```console
+gitstats . output
+```
+
+<img width="1207" height="488" alt="commits" src="https://github.com/user-attachments/assets/10cca64d-7b8d-41fd-9ba0-36a4ccf1b01e" />
+
+Este comando realiza un análisis que nos permite ver las líneas de código y el número de tests de cada miembro del equipo. Lamentablemente, Pablo Romero aparece duplicado en la tabla, puesto que cambió de equipo y configuró otro nombre en Git. Sin embargo, desde las estadísticas de _GitHub_, todas aparecen bajo su mismo usuario, **TachoPablo2**.
+
+Para averiguar el número de issues, se puede acceder a través del apartado [Projects](https://github.com/orgs/egc-fitshub/projects/2/views/2) de la organización en GitHub y filtrar por equipo y asignado. Por ejemplo, si quisieramos acceder a las issues del integrante Javier Arellano López, únicamente referentes a las tareas del Grupo 1 y no las conjuntas, filtrariamos usando:
+
+```
+responsabilidad:"Grupo 1" assignee:javiarellanoo
+```
+
+
 
 ## Integración con otros equipos
 El equipo fitshub-1 se ha coordinado con el equipo fitshub-2 
