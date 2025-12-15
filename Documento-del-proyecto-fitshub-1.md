@@ -106,7 +106,227 @@ Para el desarrollo de este módulo, se partió usando la referencia del código 
 
 
 
-## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+## Visión global del proceso de desarrollo 
+## Propuesta de flujo de trabajo para la gestión de cambios en el proyecto
+
+### 1. Introducción
+
+En este documento se describe el flujo de trabajo que se seguirá en el proyecto para gestionar **cualquier tipo de cambio**, independientemente de su tamaño o complejidad. Este flujo se basa en el uso de **Git** para el control de versiones, un **tablero kanban** para el seguimiento de tareas y un **esquema de ramas** que permite integrar los cambios de forma progresiva hasta llegar a la rama principal.
+
+El objetivo principal de este flujo es evitar conflictos, asegurar que los cambios funcionan correctamente antes de llegar a producción y facilitar el trabajo en equipo.
+
+---
+
+### 2. Creación de la issue
+
+Cada cambio que se quiera hacer en el proyecto debe comenzar con la creación de una **issue** en el tablero kanban. La issue sirve para dejar claro qué se quiere hacer, por qué es necesario y quién se va a encargar de ello.
+
+#### 2.1 Elección de la plantilla
+
+Al crear la issue, se elegirá la plantilla que mejor encaje con el tipo de cambio que se va a realizar. Por ejemplo:
+
+* **Enhancement task**: para nuevas mejoras.
+* **Documentation task**: para añadir documentación.
+* **Incident**: para solucionar bugs.
+* **Pipeline task**: para tareas de integración continua y despliegue continuo.
+* **Work Item**: para los distintos work items del proyecto.
+
+#### 2.2 Información de la issue
+
+En la issue se rellenarán los campos necesarios para que el cambio quede bien definido:
+
+* Estado de la tarea.
+* Persona responsable.
+* Nivel de prioridad.
+* Tipo de la tarea.
+* Persona asignada.
+* Incidencia padre.
+
+En algunos casos, la issue puede estar relacionada con otra más grande (Parent issue), pero esto no es obligatorio para todos los cambios.
+
+Cuando la issue esté creada, quedará en el estado inicial del kanban hasta que alguien empiece a trabajar en ella.
+
+---
+
+### 3. Preparación del entorno
+
+Antes de empezar a programar, es importante asegurarse de que el entorno de trabajo está bien preparado y actualizado.
+
+#### 3.1 Comprobar la rama actual
+
+Lo primero será abrir un terminal en el proyecto y comprobar en qué rama se está trabajando:
+
+```bash
+git branch
+```
+
+Si no estamos en la rama base de nuestro grupo (`trunk-g1`), cambiaremos a ella:
+
+```bash
+git checkout trunk-g1
+```
+
+#### 3.2 Crear una rama nueva
+
+Cada cambio se desarrolla en su propia rama, lo que permite trabajar de forma aislada sin afectar al resto del equipo. La rama se crea siguiendo la convención de nombres del proyecto y usando un nombre descriptivo:
+
+```bash
+git checkout -b ft/nombre_del_cambio
+```
+
+Una vez creada la rama, la issue se moverá en el kanban al estado **“En progreso”**.
+
+---
+
+### 4. Desarrollo del cambio
+
+Con la rama ya creada, se comienza a implementar el cambio. Dependiendo de lo que se quiera modificar, los cambios pueden afectar a distintas partes del proyecto.
+
+#### 4.1 Cambios en backend
+
+Si el cambio afecta al backend, se deberán modificar todos los archivos del módulo o módulos correspondientes. Es importante comprobar que los datos que se procesan siguen siendo correctos y que la aplicación continúa funcionando correctamente.
+
+#### 4.2 Cambios en frontend
+
+En el frontend, se deberán añadir todos los campos necesarios y asegurarse de que la comunicación con el backend funciona correctamente.
+
+---
+
+### 5. Comprobaciones y formato del código
+
+Una vez terminado el desarrollo, es necesario comprobar que todo funciona correctamente antes de guardar los cambios.
+
+#### 5.1 Comprobación del funcionamiento
+
+Se ejecuta el proyecto en local y se revisa que:
+
+* El cambio es el esperado.
+
+#### 5.2 Formato y limpieza del código
+
+Después, se pasan las herramientas de formato y revisión de código del proyecto para mantener un estilo uniforme:
+
+```bash
+ruff check --fix
+ruff format
+```
+
+---
+
+### 6. Commits
+
+Cuando todo funciona correctamente, se guardan los cambios en la rama mediante commits.
+
+#### 6.1 Mensajes de commit
+
+Los mensajes de commit deben ser claros y seguir la convención de **Conventional Commits**:
+
+```bash
+git add .
+git commit -m "tipo: descripción corta del cambio"
+```
+
+Si el cambio es grande, tendrá que dividirse en varios **commits atómicos**, fáciles de entender.
+
+Al realizar los commits, se dispararán las siguientes **GitHub Actions**:
+
+* **Python Lint / lint**: comprueba que el formato y el estilo son correctos.
+* **Conventional Commits Syntax Checker / Validate Commit Messages**: valida que los commits siguen la convención de Conventional Commits.
+
+---
+
+### 7. Tests
+
+Si el cambio afecta a la lógica del proyecto, será necesario actualizar o crear tests para asegurarse de que todo sigue funcionando correctamente.
+
+#### 7.1 Actualización de tests
+
+Se adaptan los tests existentes o se añaden nuevos para cubrir los nuevos casos que introduce el cambio. Según sea necesario, se realizarán:
+
+* Tests unitarios.
+* Tests de integración.
+* Tests de carga.
+* Tests de interfaz.
+
+#### 7.2 Ejecución de tests
+
+Después se ejecutan los tests correspondientes, por ejemplo:
+
+```bash
+rosemary test nombre_del_modulo
+rosemary locust nombre_del_modulo
+rosemary selenium nombre_del_modulo
+```
+
+Si todo pasa correctamente, se hace un commit con los tests y se suben los cambios al repositorio remoto:
+
+```bash
+git push
+```
+
+En este paso se ejecutarán las mismas **GitHub Actions** indicadas en el apartado anterior.
+
+---
+
+### 8. Integración de los cambios
+
+Una vez los cambios están en el repositorio remoto, se empieza el proceso de integración siguiendo el flujo de ramas del proyecto.
+
+#### 8.1 Merge a la rama intermedia
+
+```bash
+git checkout trunk-g1
+git merge ft/nombre_del_cambio
+git push
+```
+
+#### 8.2 Validación mediante GitHub Actions
+
+En este punto se comprueba que las **GitHub Actions** se ejecutan correctamente. Si todo va bien, la issue se marca como completada.
+
+En nuestro proyecto se ejecutan las siguientes acciones de integración continua:
+
+* **Deploy to Render / Deploy to Render (push)**: despliega la aplicación en un servidor PaaS.
+* **Conventional Commits Syntax Checker / Validate Commit Messages**: valida los mensajes de commit.
+* **Codacy CI / build**: realiza análisis estático de código.
+* **Python Lint / lint**: comprueba el formato y estilo del código.
+* **Pytest / pytest**: verifica que todos los tests pasan correctamente.
+
+#### 8.3 Merge a `integration-trunk`
+
+```bash
+git checkout integration-trunk
+git merge trunk-g1
+git push
+```
+
+#### 8.4 Merge a `main`
+
+```bash
+git checkout main
+git merge integration-trunk
+git push
+```
+
+En este último paso se disparan dos acciones adicionales:
+
+* **Publish image in Docker Hub**: publica la imagen Docker en Docker Hub.
+* **Semantic Release**: crea una nueva etiqueta y release siguiendo el versionado semántico:
+
+  * `feat`: incrementa la versión **minor**.
+  * `BREAKING CHANGE`: incrementa la versión **major**.
+  * Otros cambios: incrementan la versión **patch**.
+
+---
+
+### 9. Limpieza final
+
+Cuando el cambio ya está integrado en `main`, se elimina la rama de trabajo para mantener el repositorio limpio:
+
+```bash
+git branch -d ft/nombre_del_cambio
+```
+
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 
