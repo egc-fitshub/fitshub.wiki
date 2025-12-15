@@ -301,20 +301,30 @@ Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las ve
 Como propuesta de cambio se presentará la adición de la consideración de las descargas como parámetro de incremento de score de recomendación. Es decir, el usuario, al entrar a un dataset, podrá ver los datasets que más relación tienen con este y además son populares (tienen descargas). En caso de empate, se considerará el score sin descargas. Se habilitará un botón para que el usuario pueda decidir entre las recomendaciones sin descargas (implementación actual) o con ellas (propuesta de cambio).
 
 #### Flujo de trabajo a seguir
-1. Crear la issue en el kanban empleando la plantilla ENHANCEMENTS
+1. Crear la issue en el kanban empleando la plantilla correspondiente, en este caso enhancements.
 
-2. Ir a Projects y añadir: Estatus (Pendiente), Responsabilidad (Grupo 2), Priorización (Alta), Categoría (Enhancement), Persona Asignada (Grupo 2 Completo), Parent Issue (WI Recommendations)
+2. Ir a_ Github Projects_ y añadir: 
+- Estatus (Pendiente, ya que no se ha iniciado)
+- Responsabilidad (Grupo 2)
+- Priorización (Alta, yq que tendremos que realizarla inmediatamente)
+- Categoría (Enhancement)
+- Persona Asignada (todos los miembros del equipo dos ya que todos participaremos en el cambio)
+- Parent Issue (WI Automatic Recommendations, ya que es un cambio sobre esa funcionalidad)
 
 
 3. Creación de rama: Abrir la terminal y ejecutar los siguientes comandos:
 ```
   git checkout trunk-g2
+  git pull
   git checkout -b ft/downloads_in_scoring
 ```
-  Movemos la tarea de Pendiente a En Progreso
+  Movemos la tarea de Pendiente a En Progreso.
 
-4. Trabajar en los cambios: Archivos a editar (todo en módulo dataset):
-  * repositories.py: Cambiar recommended_datasets (adición nuevo parámetro mode y adición lógica de suma de descargas al score)
+4. Trabajar en los cambios: 
+
+Habrá que editar los siguientes archivos, todos en el módulo `dataset`:
+
+  * `repositories.py`: Cambiar el método `recommended_datasets` (añadiremos un nuevo parámetro mode y la lógica de suma de descargas a la puntuación, score)
 ```python
     def recommended_datasets(self, reference_dataset_id, limit=10, mode="noDownload"):
         ref_dataset = self.get_by_id(reference_dataset_id)
@@ -378,19 +388,20 @@ Como propuesta de cambio se presentará la adición de la consideración de las 
         return [ds for ds, _, _ in classified_datasets[:limit]]
 ```
 
-  * services.py: Añadir nuevo parámetro al servicio
+  * `services.py`: Añadiremos un nuevo parámetro al servicio, `mode`:
 ```python
    def recommended_datasets(self, reference_dataset_id: int, limit: int = 10):
         return self.repository.recommended_datasets(reference_dataset_id=reference_dataset_id, limit=limit, mode=mode)
 ```
-  * routes.py: Añadir gestión del cambio del parámetro a las funciones de rutas (subdomain_index y get_unsynchronized_dataset)
-Adición a ambas:
+  * `routes.py`: Añadiremos la gestión del cambio del parámetro a las funciones de rutas (`subdomain_index` y `get_unsynchronized_dataset`)
+
+Añadiremos a ambas:
 ```python
     enable_scoring = request.args.get("enable_scoring", "false")
     mode = "withDownload" if enable_scoring == "true" else "noDownload"
     recommended_datasets = dataset_service.recommended_datasets(reference_dataset_id=dataset.id, limit=5, mode=mode)
 ```
-   Funciones cambiadas:
+   Las funciones tras los cambios quedarían así:
 ```python
 @dataset_bp.route("/doi/<path:doi>/", methods=["GET"])
 def subdomain_index(doi):
@@ -448,8 +459,7 @@ def get_unsynchronized_dataset(dataset_id):
 
 ```
 
-  * view_dataset.html: Adición de botón para el cambio
-    Botón + Lógica:
+  * `view_dataset.html`: Añadiremos un botón para poder realizar el cambio desde el frontend.
 ```python
 <div class="card">
             <div class="card-body mb-0 pb-0">
@@ -469,16 +479,19 @@ def get_unsynchronized_dataset(dataset_id):
                     {% for recommendation in recommended_datasets %}
 .......
 ```
-5. Tras los cambios, haremos un test informal para comprobar su funcionamiento y, tras comprobar que funciona, commitearemos. Para los commits en general haremos: 
+5. Tras los cambios, haremos un test informal para comprobar su funcionamiento. Para esto iniciaremos la aplicación y probaremos la funcionalidad de forma manual. Tras comprobar que funciona, haremos commit de los cambios. El proceso para realizar los commits será: 
 ```
 ruff check –fix
 ruff format 
 git add .
-git commit -m “feat: Cambio descargas en scoring”
+git commit -m “feat: Added toggle to consider or not downloads when scoring recommendations”
 ```
 
-6. Pasaremos ahora a los tests: Adición de nuevo test para comprobar la nueva función en test_unit.py: Copiar test test_recommendations_combined_scoring, cambiar nombre test y de community testeada y añadir descargas automáticas
-```html
+6. Pasaremos ahora a la realización de los tests formales: Añadiremos un nuevo test unitario para comprobar la nueva funcionalidad en `test_unit.py`: 
+
+Primero, copiaremos el test `test_recommendations_combined_scoring` para usarlo como base. Tendremos que cambiar su nombre, el de la comunidad usada y añadiremos descargas automáticas:
+
+```python
 def test_recommendations_combined_scoring_with_toogle(test_client):
     """
     Test todos los factores (comunidad, tags y autores) en la puntuación.
