@@ -14,14 +14,16 @@
 
 ## Indicadores del proyecto
 
-(_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificultad
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- |  ------------- | 
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve | H/M/L |
-**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve | H (X)/M(Y)/L(Z) |
+[Acuña Bellido, Aarón Jesús](https://github.com/aaronacuuna) | HH | 28 | 1290 | ZZ | 5 |[two-factor authentication](https://github.com/EGCETSII/uvlhub/issues/89) | H |
+[Arellano López, Javier](https://github.com/javiarellanoo) | HH | 39 | 3375 | ZZ |15|[integrate Elasticsearch into search](https://github.com/EGCETSII/uvlhub/issues/93)| H |
+[Barragán Bernal, Álvaro](https://github.com/AlvaroBarragan) | HH | 27| 1168 | 72 | 6 | [admin roles](https://github.com/EGCETSII/uvlhub/issues/77)| M |
+[Calero Capote, Raúl](https://github.com/RauruGW) | HH | 21 | 727 | 14 | 6 |[exploration by communities](https://github.com/EGCETSII/uvlhub/issues/99) | M |
+[Prado Jiménez, Miguel](https://github.com/mpradoj04) | HH | 30 | 2709 | 11 | 5 |[create communities](https://github.com/EGCETSII/uvlhub/issues/74) | L |
+[Romero Gómez, Pablo](https://github.com/TachoPablo2) | HH | 22 | 1546 | ZZ | 5 | [recover my password](https://github.com/EGCETSII/uvlhub/issues/82)| L |
+**TOTAL** | tHH  | 167 | 10815 | tZZ | 42 | 6 | H (2)/M(2)/L(2) |
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Horas: número de horas empleadas en el proyecto
