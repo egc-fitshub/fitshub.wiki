@@ -532,4 +532,12 @@ Una vez la modificación haya sido exitosa, eliminaremos la rama de feature:
 git branch -d ft/enhance_profile_summary
 ```
 ## Conclusiones y trabajo futuro
-Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
+Durante este proyecto hemos extraído varios aprendizajes valiosos de los cuales podemos sacar diferentes conclusiones.
+
+En primer lugar, consideramos que el uso de integración continua y despliegue continuo es una herramienta muy útil y de uso casi obligatorio en según que situaciones teniendo en cuenta el nivel de automatización que existe hoy en día. Son herramientas que nos han ayudado a no subir código con errores, con buen formato, siguiendo patrones de fácil reconocimiento, etc. Siguiendo por la misma línea, el haber colaborado con otro grupo ha hecho que hayamos sido capaces de poner a prueba toda esta integración conjunta, y aprender a gestionar un buen proceso de integración para evitar cuellos de botella y conflictos enormes.
+
+También valoramos en gran medida las tecnologías de Docker y Vagrant, además del uso de entornos virtuales. El tener toda la imagen con sus dependencias subida en un contenedor, hace que el entorno de todos los desarrolladores sea el mismo, sin tener que preocuparse por variables de entorno o por cambiar de dispositivo a la hora de trabajar.
+
+En cuanto a posibles mejoras para el futuro nos gustaría mencionar únicamente la siguiente: una revisión de la dificultad inicial de los *Work Items*. Consideramos que hay algunos que no están correctamente estimados, lo que puede llevar a una mala interpretación o a una sobrecarga de trabajo.
+
+En conclusión, creemos que este trabajo ha sido muy provechoso por las nuevas habilidades que hemos desarrollado
