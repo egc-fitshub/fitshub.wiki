@@ -504,20 +504,7 @@ git commit -m "mensaje (debe seguir conventional commits)"
 
 ### 6. Actualización y ejecución de tests
 
-* Modificaremos el **test de interfaz de profile** necesario para que se ajuste al nuevo número de parámetros.
-* Ejecutaremos los tests con:
-
-```bash
-rosemary selenium profile
-```
-
-Luego, realizamos un commit de los tests y subimos los cambios al repositorio remoto:
-
-```bash
-git push
-```
-
----
+En este caso, no es necesario modificar ningún test, solo ejecutaremos los antiguos 
 
 ### 7. Proceso de merge
 
