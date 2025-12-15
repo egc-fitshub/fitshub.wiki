@@ -295,8 +295,67 @@ De forma adicional, se han realizado los siguientes añadidos al proyecto:
 
 ## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
-### Entorno de desarrollo (800 palabras aproximadamente)
-Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
+### Entorno de desarrollo
+
+En esta sección se describen las **tecnologías y herramientas utilizadas** durante el desarrollo de FitsHub, con el fin de proporcionar una visión general del entorno técnico en el que se ha implementado la aplicación.
+
+Cabe destacar que, de las tecnologías mencionadas, **algunas no han sido utilizadas** directamente por el equipo de FitsHub, sino que se incluyen al formar parte del proyecto base a partir del cual se ha desarrollado la aplicación.
+
+#### Lenguajes, frameworks y tecnologías
+
+FitsHub se ha desarrollado utilizando **Python como lenguaje de programación** principal, concretamente la versión **3.12**. Para el desarrollo de la aplicación web se ha empleado el **framework Flask (v3.1.1)**. Además, el proyecto **integra diversas extensiones** de este framework que facilitan tareas como la autenticación de usuarios y la construcción de la API.
+
+El **ORM** utilizado ha sido **SQLAlchemy (v2.0.30)**, que proporciona una capa de abstracción para interactuar con la base de datos de forma desacoplada, evitando la dependencia a la base de datos escogida.
+
+Dado que la aplicación trabaja con **datos astronómicos**, se ha incorporado la librería **Astropy (v6.1.0)** al proyecto base. Esta nos permite un manejo eficiente de archivos en formato FITS. Asimismo, se ha integrado **Elasticsearch (v8.13.0)** como **motor de búsqueda** para facilitar la indexación y consulta de los datos almacenados.
+
+Además de Python, se han utilizado **HTML5, CSS y JavaScript** para la implementación de la **interfaz web** de la aplicación.
+
+#### Herramientas de desarrollo
+
+Para garantizar la **reproducibilidad y portabilidad** del entorno de desarrollo, se ofrece la posibilidad de utilizar tanto virtualización con **Vagrant**, como la contenerización mediante **Docker**.
+
+La configuración de la aplicación se gestiona a través de **variables de entorno**, utilizando **python-dotenv (v1.0.1)** para facilitar su definición en distintos entornos (desarrollo, pruebas y producción). Aunque esta sección se centra en el entorno de desarrollo, es importante señalar estas herramientas **permiten replicar el entorno de producción**, asegurando consistencia entre desarrollo y despliegue.
+
+Asimismo, se emplean herramientas de **análisis estático y formateo** de código, como **Black (v24.4.2)**, **Flake8 (v7.0.0)** y **Ruff (v0.4.4)**, con el objetivo de mantener la calidad, legibilidad y homogeneidad del código fuente.
+
+Además, se utiliza **Rosemary CLI**, una interfaz de línea de comandos que facilita la gestión de tareas comunes del proyecto, como la ejecución de pruebas, la gestión de la base de datos o la actualización de dependencias.
+
+También se ha utilizado **GitHub Actions**, una plataforma de integración continua (CI) que automatiza tareas relacionadas con el desarrollo. Esta permite ejecutar pruebas, aplicar análisis estático de código, validar commits y realizar despliegues automáticos, usando las herramientas descritas en estas secciones.
+
+#### Sistema operativo y plataforma
+
+FitsHub es una aplicación web desarrollada bajo una **arquitectura cliente-servidor**, que permite el acceso a los usuarios **a través de un navegador**. La aplicación está diseñada para ser compatible con los principales sistemas operativos, incluyendo **Linux, macOS y Windows**, aunque se recomienda el uso de Linux para el desarrollo y despliegue, debido a su mayor compatibilidad con herramientas de contenedorización y entornos de producción.
+
+En el caso de elegir **Windows** y **macOS**, se recomienda el uso de **Docker o Vagrant** para el desarrollo.
+
+#### Control de versiones
+
+El **control de versiones** del proyecto se gestiona mediante **Git**, utilizando **GitHub** como plataforma de alojamiento del repositorio y colaboración. El desarrollo sigue una estrategia basada en múltiples ramas, incluyendo una **rama principal**, **ramas de integración**, y **ramas específicas por grupo** lo que permite el trabajo paralelo de distintos equipos y una integración progresiva de los cambios.
+
+Para los mensajes de commit se adopta la convención de **Conventional Commits**, que estandariza los mensajes de commit y mejora la trazabilidad y comprensión del historial de cambios. Esta convención se valida utilizando el plug-in **CommitLint (v17.6.7)**.
+
+#### Base de datos
+
+FitsHub utiliza una **base de datos relacional MariaDB (v10.11)**, gestionada a través de SQLAlchemy (v2.0.30), como mencionamos previamente. Para el control de versiones del esquema de la base de datos se utiliza **Alembic (v1.13.1)**, que permite aplicar **migraciones** de manera incremental y segura
+
+#### Pruebas
+
+Para garantizar la **calidad, estabilidad y correcto funcionamiento** de FitsHub, el proyecto incorpora diversas herramientas de pruebas que cubren tanto el **código backend** como la **interfaz web** y la **carga de la aplicación**.
+
+##### Pruebas unitarias
+- Se utiliza **Pytest (v8.2.1)** como framework principal para pruebas unitarias.
+- La medición de la cobertura de código se realiza mediante **pytest-cov (v5.0.0)**, asegurando que los cambios en el código estén suficientemente testeados y detectando posibles errores tempranamente.
+
+##### Pruebas de interfaz web
+- Para las pruebas de interfaz de usuario, se emplea **Selenium (v4.21.0)** junto con **webdriver-manager (v4.0.1)**.  
+- Estas herramientas permiten ejecutar pruebas en distintos navegadores de manera automática, validando la interacción de los usuarios con la aplicación y la correcta respuesta de la UI.  
+
+##### Pruebas de carga y rendimiento
+- El proyecto incluye **Locust (v2.29.1)** para realizar pruebas de carga y evaluar el rendimiento de la aplicación bajo múltiples peticiones simultáneas.  
+- Esto permite detectar cuellos de botella, así como planificar mejoras de escalabilidad.
+
+Estas herramientas en conjunto aseguran que FitsHub mantiene un **alto nivel de calidad**, que los cambios en el código no introduzcan errores y que la aplicación responda correctamente tanto en pruebas locales como en entornos de despliegue.
 ### Ejercicio de propuesta de cambio
 Como propuesta de cambio se presentará la adición de la consideración de las descargas como parámetro de incremento de score de recomendación. Es decir, el usuario, al entrar a un dataset, podrá ver los datasets que más relación tienen con este y además son populares (tienen descargas). En caso de empate, se considerará el score sin descargas. Se habilitará un botón para que el usuario pueda decidir entre las recomendaciones sin descargas (implementación actual) o con ellas (propuesta de cambio).
 
