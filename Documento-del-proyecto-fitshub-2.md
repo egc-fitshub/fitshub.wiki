@@ -127,8 +127,172 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 * [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. 
-## Descripción del sistema (1.500 palabras aproximadamente)
-Se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+## Descripción del sistema
+El sistema implementado como parte del proyecto FitsHub es una plataforma colaborativa y repositorio de modelos en formato FITS (Flexible Image Transport System), diseñados para su uso en astronomía. Se trata de un fork del proyecto [UVLHub](https://github.com/EGCETSII/uvlhub), y consiste en una aplicación web desarrollada en Python, empleando el framework Flask.
+
+Las funcionalidades principales implementadas en este proyecto son las siguientes:
+- Sistema de cuentas de usuario, incluyendo autenticación de doble factor y funcionalidad de reseteo de contraseña en caso de pérdida (incluyendo email de recuperación).
+- Funcionalidad de creación y gestión de datasets compuestos por archivos en formato FITS, los cuales pueden ser subidos a la aplicación tanto directamente como desde archivos ZIP o repositorios de GitHub.
+- Integración con un servicio de simulación de Zenodo para poder probar la integración con el servicio sin necesidad de conectarse a la API oficial de Zenodo.
+- Funcionalidad de exploración de datasets, integrando ElasticSearch para enriquecer las funcionalidades de búsqueda, y permitiendo descargar datasets, mostrando el sistema el número de descargas de cada dataset.
+- Funcionalidad de creación de comunidades, permitiendo explorar datasets por comunidad, designación de "curators" para comunidades y proposición de datasets para su inclusión en comunidades.
+- Funcionalidad de recomendación automática de datasets relacionados al ver un dataset, incluyendo recomendaciones por comunidad.
+- Integración con Mailhog como contenedor de emails en el entorno de desarrollo.
+- Funcionalidad de ranking de datasets, mostrando los más populares al usuario.
+- Inclusión de una badge customizada del sistema embebible en páginas web.
+- Visualización de archivos FITS mediante integración con AstroPy.
+
+Desde el punto de vista arquitectónico, la aplicación está dividida en dos secciones:
+- Backend: Construido en Python, utilizando Flask. Controla la base de datos del sistema e implementa la mayor parte de la lógica de negocio, exponiendo una API al frontend.
+- Frontend: Construido empleando plantillas HTML. Define la presentación al usuario, principalmente mediante contenido estático. Implementa parte de la lógica de negocio con la que interactúa directamente el usuario.
+
+El proyecto está compuesto por múltiples módulos, cada uno de los cuales contiene el código tanto de backend como de frontend para la sección:
+- **`auth`**
+- **`community`** 
+- **`dataset`**
+- **`elasticsearch`**
+- **`explore`**
+- **`fakenodo`**
+- **`fitsmodel`** 
+- **`hubfile`**
+- **`profile`**
+- **`public`**
+- **`team`**
+- **`webhook`**
+- **`zenodo`** 
+
+A continuación se desarrollarán las principales funcionalidades de cada módulo, así como sus interacciones.
+
+#### `auth`
+Este módulo implementa la funcionalidad necesaria para gestionar a los usuarios del sistema, así como la autenticación de los mismos.
+
+Las principales funcionalidades implementadas por este módulo son las siguientes:
+- Creación de cuentas de usuario.
+- Inicio y cierre de sesión para usuarios.
+- Reseteo de contraseña mediante envío de email en caso de olvido.
+- Autenticación de doble factor.
+
+Las funcionalidades de este módulo y, especialmente, su modelo de datos, son empleadas en gran parte del resto de módulos del proyecto, al constituir una funcionalidad base del mismo. 
+
+#### `community`
+Este módulo implementa las funcionalidades relacionadas con comunidades.
+
+Las principales funcionalidades provistas por el módulo son las siguientes:
+- Operaciones de gestión de comunidades (creación, borrado, vista, etc).
+- Operaciones relacionadas con "curators" (designación de usuario como "curator", destitución, y vista).
+- Propuesta de datasets para su inclusión en comunidades (con aprobación y rechazo de un "curator").
+
+Las funcionalidades de este módulo son necesarias para el módulo `explore`, el cual permite filtrar datasets por comunidad, así como para el módulo `dataset`, el cual implementa recomendaciones de dataset según comunidad.
+
+#### `dataset`
+Este módulo implementa las funcionalidades relacionadas con los datasets (compuestos por uno o varios modelos FITS y metadatos asociados).
+
+Las principales funcionalidades expuestas por el módulo son las siguientes:
+- Operaciones básicas de gestión de datasets (creación, borrado, vista, etc).
+- Operaciones de subida de archivos que compondrán el dataset:
+  - Subida directa de archivos FITS.
+  - Subida de archivos FITS desde un archivo ZIP.
+  - Subida de archivos FITS almacenados en un repositorio de GitHub (siendo solo necesario aportar la URL del mismo).
+- Descarga de datasets, incluyendo un contador de descargas por cada dataset.
+- Generación de badges customizadas para datasets usando shields.io.
+- Recomendación de datasets similares al que el usuario está visualizando, incluyendo según la comunidad.
+
+Las funcionalidades de este módulo son empleadas por gran parte de los módulos del sistema, al contener funcionalidades base del mismo.
+
+Este módulo emplea el modelo de datos definido en el módulo `fitsmodel`, así como funcionalidades implementadas en el módulo `fakenodo`, las cuales simulan la integración con el servicio Zenodo.
+Este módulo también interactúa con el módulo `elasticsearch`, al emplear las funciones de indexado de datasets y de archivos provistas por dicho módulo.
+
+#### `elasticsearch`
+Este módulo se encarga de la integración con ElasticSearch, empleada para enriquecer las funcionalidades de búsqueda del sistema.
+
+Las principales funcionalidades implementadas en el módulo son:
+- Conexión al servicio de ElasticSearch (desplegado por separado).
+- Creación de un índice de documentos.
+- Añadido y borrado de documentos del índice.
+- Indexado de datasets y archivos.
+- Búsqueda entre los documentos del índice.
+
+Las funcionalidades de este módulo son empleadas sobre todo por el módulo `explore` (en el cual reside la implementación de la funcionalidad de búsqueda de datasets), así como por el módulo `dataset`, como se mencionó anteriormente.
+
+#### `explore`
+Este módulo contiene las funcionalidades de exploración, incluyendo búsqueda y filtrado, de datasets.
+
+Sus principales funcionalidades, por tanto, son:
+- Búsqueda de datasets.
+- Filtrado de datasets.
+
+La funcionalidad de búsqueda hace uso de las funcionalidades implementadas en el módulo `elasticsearch` para realizar la búsqueda de datasets de forma más completa y eficiente. Las funcionalidades implementadas en este módulo no son utilizadas por el resto de módulos de la aplicación.
+
+#### `fakenodo`
+El proyecto original, el cual se forkeó para la realización de este proyecto (UVLHub), integraba el servicio Zenodo para almacenar los datasets en remoto. Sin embargo, dadas las características del proyecto FitsHub, fue dicha integración fue retirada y fue necesario integrar un servicio que simulase dicha integración sin realmente replicar el comportamiento del servicio original.
+
+La implementación de dicho servicio reside en el módulo `fakenodo`, el cual expone las siguientes funcionalidades:
+- Simulación de prueba de conexión con Zenodo.
+- Simulación de creación de deposición en Zenodo.
+- Simulación de subida de archivos a una deposición de Zenodo.
+- Simulación de publicación de deposición de Zenodo.
+- Simulación de obtención de DOI (Digital Object Identifier) desde Zenodo.
+
+Dichas funcionalidades no realizan ninguna operación más allá de devolver una respuesta válida siguiendo el mismo formato que seguiría el servicio Zenodo.
+
+Las funcionalidades implementadas en este módulo son empleadas en el módulo `dataset` a la hora de subir archivos a la plataforma.
+
+#### `fitsmodel`
+Este módulo implementa el modelo de datos de los modelos FITS (compuestos por uno o más archivos FITS y metadatos asociados). No expone ninguna funcionalidad.
+
+El modelo de datos definido en este módulo se emplea en el módulo `dataset` (al estar un dataset compuesto por modelos FITS), así como en los módulos `explore` (para obtener los metadatos de un modelo FITS al filtrar) y `zenodo` (al subir archivos).
+
+#### `hubfile`
+Este módulo implementa funcionalidades de gestión de archivos FITS para la aplicación, implementando las siguientes funciones:
+- Descarga de archivos FITS.
+- Visualización de archivos FITS, incluyendo integración con la librería AstroPy para generar dicha visualización y mostrar el contenido textual del archivo.
+
+Estas dos funcionalidades son invocadas en el frontend de los módulos `dataset` y `explore`, con el propósito de visualizar o descargar archivos desde las pantallas implementadas en dichos módulos.
+
+#### `profile`
+Este módulo extiende el modelo de datos implementado en el módulo `auth` para añadir a cada usuario un perfil, el cual contiene información adicional sobre el mismo e implementa las siguientes operaciones:
+- Edición del perfil de usuario.
+- Visualización de un resumen del perfil del usuario.
+
+El modelo de datos de este módulo es empleado por varios de los otros módulos, al constituir parte de las funcionalidades base del sistema.
+
+#### `public`
+Este módulo implementa la pantalla a mostrar a usuarios no autenticados, la cual muestra los datasets más populares, permite buscar entre los datasets en público (los "sincronizados" con Zenodo) y visualizar ciertas estadísticas globales del sistema, así como iniciar sesión para acceder al conjunto completo de funcionalidades del mismo.
+
+#### `team`
+Este módulo implementa una pantalla que muestra las instituciones involucradas en el desarrollo de la plataforma UVLHub.
+
+#### `webhook`
+Este módulo implementa funcionalidades empleadas para desplegar el proyecto utilizando un contenedor web al llamar a un endpoint de la aplicación.
+
+La funcionalidad de este módulo no se emplea en el proyecto.
+
+#### `zenodo`
+Este módulo aloja la integración con el servicio Zenodo. La funcionalidad implementada consiste sobre todo en llamadas directas a la API de Zenodo.
+
+Las funcionalidades implementadas en este módulo son las siguientes:
+- Prueba de conexión con Zenodo.
+- Obtención y creación de deposiciones con Zenodo.
+- Subida de archivos a Zenodo.
+- Publicación de deposiciones en Zenodo.
+- Obtención de DOI de una deposición de Zenodo.
+
+En el caso del proyecto FitsHub, al haberse sustituido la integración con Zenodo por un módulo que simula las respuestas de la API (`fakenodo`), las llamadas a funcionalidades implementadas en este módulo han sido sustituidas por llamadas a funcionalidades del módulo `fakenodo` y, por ende, no se emplean.
+
+### Cambios desarrollados para el proyecto
+Los cambios desarrollados para el proyecto FitsHub por el grupo FitsHub-G2 son los siguientes:
+- Conversión del proyecto UVLHub al proyecto FitsHub.
+- Implementación de la funcionalidad de contador de descargas para datasets.
+- Integración con Mailhog para emplearlo como contenedor de emails en el entorno de desarrollo.
+- Recomendaciones automáticas de datasets (incluyendo por comunidad).
+- Muestra de datasets populares en la aplicación.
+- Badge embebible personalizada generada para cada dataset.
+- Subida de archivos FITS desde un archivo ZIP o desde un repositorio de GitHub.
+
+De forma adicional, se han realizado los siguientes añadidos al proyecto:
+- Implementación de un sistema de visualización de archivos FITS mediante la integración con AstroPy.
+- Desarrollo de un script que permita ejecutar fácilmente el proyecto en múltiples entornos.
+
 ## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
 ### Entorno de desarrollo (800 palabras aproximadamente)
