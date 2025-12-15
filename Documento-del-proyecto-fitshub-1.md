@@ -39,10 +39,74 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 * [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. 
-## Descripción del sistema (1.500 palabras aproximadamente)
-Se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+## Descripción del sistema
+El sistema resultante del proyecto FitsHub es un repositorio de modelos en formato FITS (Flexible Image Transport System), diseñados para astronomía. Se trata de un fork de la versión educativa del proyecto [UVLHub](https://github.com/EGCETSII/uvlhub), diseñado bajo una arquitectura modular para garantizar escalabilidad y mantenibilidad. El núcleo de la solución se basa en el framework **Flask**, integrando servicios de persistencia, indexación y simulación de entornos externos.
+
+Las funcionalidades principales implementadas en el sistema son las siguientes:
+- Sistema de cuentas de usuario, incluyendo autenticación de doble factor, un sistema de recuperación de contraseña en caso de pérdida (via e-mail de recuperación) y distintos roles de usuarios (administradores, moderadores de comunidades y usuarios estándar)
+- Funcionalidad de creación y gestión de datasets compuestos por archivos en formato FITS, los cuales pueden ser subidos a la aplicación tanto directamente como desde archivos ZIP o repositorios de GitHub.
+- Implementación de Fakenodo, un servicio de simulación de Zenodo, para poder probar la integración con el servicio sin necesidad de conectarse a la API oficial de Zenodo.
+- Integración de Elasticsearch para enriquecer el módulo de exploración de la aplicación, añadiendo distintos filtros como el autor, la fecha de publicación o la comunidad a la que pertenece el dataset.
+- Creación de comunidades, permitiendo la designación de moderadores de las mismas, o la proposición de distintos datasets a estas, pudiendo ser aceptados o rechazados.
+- Recomendaciones automáticas de datasets, así como ranking de los mismos, mostrando los más populares al usuario.
+- Visualización de archivos FITS, empleando la librería AstroPy para el manejo de los mismos.
+- Inclusión de una badge customizada con el sistema embebible en páginas web.
+
+Respecto a la arquitectura del sistema, el proyecto se divide en dos partes fundamentales, siguiendo una arquitectura modular:
+- Backend: Construido en Python, usando Flask. Controla la base de datos del sistema e implementa la lógica de negocio en casi su totalidad, exponiendo una API al frontend.
+- Frontend: Basado en plantillas HTML, que definen la interfaz de usuario, mayoritariamente estática, a excepción de algunos scripts en JavaScript.
+
+Los principales módulos del sistema son los siguientes, en orden alfabético:
+ 
+**`auth`**:
+* Implementa la gestión de usuarios del sistema, además del proceso de autenticación
+
+**`community`**:
+* Implementa las funcionalidades relacionadas con las comunidades
+
+**`dataset`**:
+* Implementa las funcionalidades relacionadas con los datasets (uno o varios archivos FITS y metadatos), como por ejemplo el listado o subida de los mismos.
+
+**`elasticsearch`**:
+* Es responsable de la integración con ElasticSearch, empleada para mejorar la búsqueda del sistema. Se encarga de conectar a la instancia de ElasticSearch, indexar los datasets y archivos y definir la búsqueda en el índice.
+
+**`explore`**: 
+* Se encarga de la exploración de datasets y archivos,es decir, de la búsqueda y filtrado de los mismos. 
+
+**`fakenodo`**:
+* Se encarga de simular la conexión del sistema con Zenodo. Este módulo no realiza ninguna función más allá que devolver una respuesta válida siguiendo el formato que seguiría Zenodo.
+
+**`fitsmodel`**:
+* Implementa el modelo de datos de los modelos FITS, empleado por el módulo `dataset`.
+
+**`hubfile`**:
+Implementa las funcionalidades de gestión de archivos FITS para la aplicación.
+
+**`profile`**:
+Extiende el modelo de datos de los usuarios, añadiendo a cada usuario un perfil, con información adicional de los mismos.
+
+### Cambios desarrollados para el proyecto: 
+Los cambios desarrollados por el grupo FitsHub-1 son los siguientes: 
+
+#### Implementación del módulo Fakenodo:
+
+#### Recuperación de contraseña:
+
+#### Exploración por comunidades:
+
+#### Integración de Elasticsearch en la búsqueda:
+
+Para el desarrollo de este módulo, se partió usando la referencia del código fuente proporcionado por la distribución oficial de [UVLHub](https://github.com/diverso-lab/uvlhub) (bajo licencia LGPL v3), para la configuración de la comunicación con el motor de búsqueda y las funciones necesarias para realizar el indexado de los datos iniciales. Se crearon y refinaron los algoritmos de indexado y búsqueda, permitiendo consultas anidadas para la obtención de resultados más certeros sobre la información de los autores de los datasets, así como por nombre, descripción, fecha, *PublicationType* o tags, entre otros atributos, así como la interfaz de usuario dinámica para la obtención de resultados. Se aseguró la interoperabilidad de la funcionalidad en distintos entornos de desarrollo (entornos locales, en Docker y Vagrant). Se modificó además el script de entrypoint para el desarrollo, haciendo que el indexado de los datos iniciales se produjese al levantar los contenedores. Además, se documentaron las instrucciones necesarias para levantar la instancia de ElasticSearch en entornos locales, necesaria para el funcionamiento de la aplicación, en el README.MD del proyecto. 
+
+#### Gestión de roles por el administrador:
+
+#### Creación de comunidades:
+
+#### Doble factor de autenticación:
+
+
+
 ## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 
