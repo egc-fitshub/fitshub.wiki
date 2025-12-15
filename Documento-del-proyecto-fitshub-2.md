@@ -834,4 +834,10 @@ git branch -d ft/downloads_in_scoring
 ```
 
 ### Conclusiones y trabajo futuro
-Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
+El proyecto **fitshub** nos ha permitido no solo reforzar los conocimientos que ya poseíamos en desarrollo web y bases de datos, sino también adquirir nuevas herramientas relacionadas con la automatización, la integración y el despliegue de aplicaciones. Asimismo, nos ha ayudado a comprender la importancia del testing y de la colaboración entre distintos equipos de trabajo.
+
+De cara a futuras mejoras, podemos destacar las siguientes:
+* Evolución del sistema de recomendaciones: Incorporar nuevas metodologías para los sistemas de recomendación, similares a las estudiadas en la asignatura de AII (Acceso Inteligente a la Información).
+* Ampliación del límite de carga de archivos FITS: Incrementar el tamaño máximo permitido para que los usuarios puedan subir y gestionar archivos de mayor tamaño.
+
+En definitiva, consideramos que la realización de este proyecto nos ha aportado un aprendizaje muy valioso sobre la automatización, un área en la que previamente teníamos menos experiencia. Tras comprobar su utilidad, creemos que será un aspecto para incorporar en futuros proyectos siempre que se presente la oportunidad.
