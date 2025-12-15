@@ -442,7 +442,7 @@ git push
 12. Una vez todo esta lanzado correctamente, mover la tarea a Hecho y borrar la rama trabajada.
 
 
-** Comentarios: ** Si dispusieramos de más tiempo:
+**Comentarios:** Si dispusieramos de más tiempo:
 * Correríamos los tests de Selenium antes de cada merge y que no necesitamos correr ruff al ser un merge limpio.
 * En algunos pushes no se esperará a la compleción de las Actions por la duración de estas y el tiempo del que disponemos.
 
