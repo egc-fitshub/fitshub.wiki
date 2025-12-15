@@ -61,11 +61,11 @@ Segundo, abriremos un terminal en el directorio del proyecto en el cual empezare
 Comprobar en qué rama estamos
 git branch
 En caso de no estar en la rama trunk-g1 aplicaremos el siguiente comando 
-git checkout trunk-g1
+-git checkout trunk-g1
 
 Para crear nuestra nueva rama, aplicaremos el comando
 
-git checkout -b “ft/enhance_profile_summary”
+-git checkout -b “ft/enhance_profile_summary”
 
 Luego, en el tablero kanban, moveremos la issue al estado “En progreso”
 
@@ -78,29 +78,28 @@ Ahora, pondremos a funcionar el proyecto y comprobaremos que todo funciona viend
 - ruff format
 
 Justo después, procederemos a hacer el commit a la rama ejecutando lo siguiente 
-git add .
-git commit -m “mensaje (debe seguir conventional commits”
+-git add .
+-git commit -m “mensaje (debe seguir conventional commits”
 
 Después de esto, modificaremos el test de profile necesario para que se ajuste a el nuevo número de parámetros. Luego los ejecutamos con el comando 
- rosemary test profile
+-rosemary test profile
 
 Ahora realizamos un commit de los tests y lo insertamos en el proyecto remoto con 
-git push
+-git push
 
-Finalmente, nos queda solo mergear los cambios hasta main por lo que realizaremos la siguiente secuencia de comandos para ir de rama en rama siguiendo el esquema de ramas 
+Finalmente, nos queda solo mergear los cambios hasta main por lo que realizaremos la siguiente secuencia de comandos para ir de rama en rama siguiendo el esquema de ramas:
+-git checkout trunk-g1
+-git merge ft/
+-git push
 
-git checkout trunk-g1
-git merge ft/
-git push
-
-En este punto, tenemos que comprobar que todas las github actions pasan correctamente y podremos marcar la tarea como hecho. Una vez ocurra esto, podemos continuar con la siguiente secuencia 
-git checkout integration-trunk
-git merge trunk-g1
-git push
+En este punto, tenemos que comprobar que todas las github actions pasan correctamente y podremos marcar la tarea como hecho. Una vez ocurra esto, podemos continuar con la siguiente secuencia:
+-git checkout integration-trunk
+-git merge trunk-g1
+-git push
 (se vuelven a ejecutar las actions)
-git checkout main 
-git merge integration-trunk
-git push
+-git checkout main 
+-git merge integration-trunk
+-git push
 
 Finalmente, después de la modificación haya sido exitosa, tendremos que borrar la rama ft/ enhance_profile_summary 
 ### Conclusiones y trabajo futuro
