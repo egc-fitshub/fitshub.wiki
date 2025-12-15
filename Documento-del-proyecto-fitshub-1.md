@@ -33,10 +33,9 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
   * Dificultad: señalar el grado de dificultad en cada caso. Además, en los totales, poner cuántos se han hecho de cada grado de dificultad entre paréntesis. 
 
 ## Integración con otros equipos
-Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
+El equipo fitshub-1 se ha coordinado con el equipo fitshub-2 
+* [fitshub-2](https://github.com/orgs/egc-fitshub/teams/group-2): La integración entre ambos equipos ha consistido en la integración de Mailhog (fitshub-2) con el envío de e-mails de recuperación de contraseña (fitshub-1), así como de la división de los WIs obligatorios, siendo fakenodo responsabilidad de fitshub-1 y la migración de UVLHub a FITSHub de fitshub-2. Estos WIs tuvieron que integrarse entre sí. Finalmente, se hizo uso de las comunidades (fitshub-g1) para priorizar los datasets en los WIs Trending Datasets y Recomendaciones Automáticas (fitshub-g2)
+
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. 
 ## Descripción del sistema
