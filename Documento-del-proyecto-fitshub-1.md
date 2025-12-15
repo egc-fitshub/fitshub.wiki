@@ -177,7 +177,7 @@ Cabe destacar que, de las tecnologías mencionadas, **algunas no han sido utiliz
 
 #### Lenguajes, frameworks y tecnologías
 
-FitsHub se ha desarrollado utilizando **Python como lenguaje de programación** principal, concretamente la versión **3.12**. Para el desarrollo de la aplicación web se ha empleado el **framework Flask (v3.1.1)**. Además, el proyecto **integra diversas extensiones** de este framework que facilitan tareas como la autenticación de usuarios y la construcción de la API.
+FitsHub se ha desarrollado utilizando **Python como lenguaje de programación** principal, concretamente la versión **3.12.3**. Para el desarrollo de la aplicación web se ha empleado el **framework Flask (v3.1.1)**. Además, el proyecto **integra diversas extensiones** de este framework que facilitan tareas como la autenticación de usuarios y la construcción de la API.
 
 El **ORM** utilizado ha sido **SQLAlchemy (v2.0.30)**, que proporciona una capa de abstracción para interactuar con la base de datos de forma desacoplada, evitando la dependencia a la base de datos escogida.
 
@@ -191,7 +191,7 @@ Para garantizar la **reproducibilidad y portabilidad** del entorno de desarrollo
 
 La configuración de la aplicación se gestiona a través de **variables de entorno**, utilizando **python-dotenv (v1.0.1)** para facilitar su definición en distintos entornos (desarrollo, pruebas y producción). Aunque esta sección se centra en el entorno de desarrollo, es importante señalar estas herramientas **permiten replicar el entorno de producción**, asegurando consistencia entre desarrollo y despliegue.
 
-Asimismo, se emplean herramientas de **análisis estático y formateo** de código, como **Black (v24.4.2)**, **Flake8 (v7.0.0)** y **Ruff (v0.4.4)**, con el objetivo de mantener la calidad, legibilidad y homogeneidad del código fuente.
+Asimismo, se emplean herramientas de **análisis estático y formateo** de código, en concreto **Ruff (v0.4.4)**, con el objetivo de mantener la calidad, legibilidad y homogeneidad del código fuente.
 
 Además, se utiliza **Rosemary CLI**, una interfaz de línea de comandos que facilita la gestión de tareas comunes del proyecto, como la ejecución de pruebas, la gestión de la base de datos o la actualización de dependencias.
 
@@ -207,7 +207,7 @@ En el caso de elegir **Windows** y **macOS**, se recomienda el uso de **Docker o
 
 El **control de versiones** del proyecto se gestiona mediante **Git**, utilizando **GitHub** como plataforma de alojamiento del repositorio y colaboración. El desarrollo sigue una estrategia basada en múltiples ramas, incluyendo una **rama principal**, **ramas de integración**, y **ramas específicas por grupo** lo que permite el trabajo paralelo de distintos equipos y una integración progresiva de los cambios.
 
-Para los mensajes de commit se adopta la convención de **Conventional Commits**, que estandariza los mensajes de commit y mejora la trazabilidad y comprensión del historial de cambios. Esta convención se valida utilizando el plug-in **CommitLint (v17.6.7)**.
+Para los mensajes de commit se adopta la convención de **Conventional Commits**, que estandariza los mensajes de commit y mejora la trazabilidad y comprensión del historial de cambios. Esta convención se valida utilizando el hook de pre-commit que emplea **Conventional-Pre-Commit 2.4.0**.
 
 #### Base de datos
 
@@ -452,7 +452,7 @@ En este último paso se disparan dos acciones adicionales:
 Cuando el cambio ya está integrado en `main`, se elimina la rama de trabajo para mantener el repositorio limpio:
 
 ```bash
-git branch -d ft/nombre_del_cambio
+git push origin --delete <nombre_rama>
 ```
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
@@ -621,7 +621,7 @@ git push
 Una vez la modificación haya sido exitosa, eliminaremos la rama de feature:
 
 ```bash
-git branch -d ft/enhance_profile_summary
+git push origin --delete ft/enhance_profile_summary
 ```
 ## Conclusiones y trabajo futuro
 Durante este proyecto hemos extraído varios aprendizajes valiosos de los cuales podemos sacar diferentes conclusiones.
