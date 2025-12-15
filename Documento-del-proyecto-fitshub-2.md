@@ -357,34 +357,44 @@ Para garantizar la **calidad, estabilidad y correcto funcionamiento** de FitsHub
 - Esto permite detectar cuellos de botella, así como planificar mejoras de escalabilidad.
 
 Estas herramientas en conjunto aseguran que FitsHub mantiene un **alto nivel de calidad**, que los cambios en el código no introduzcan errores y que la aplicación responda correctamente tanto en pruebas locales como en entornos de despliegue.
+
+
 ### Ejercicio de propuesta de cambio
-Como propuesta de cambio se presentará la adición de la consideración de las descargas como parámetro de incremento de score de recomendación. Es decir, el usuario, al entrar a un dataset, podrá ver los datasets que más relación tienen con este y además son populares (tienen descargas). En caso de empate, se considerará el score sin descargas. Se habilitará un botón para que el usuario pueda decidir entre las recomendaciones sin descargas (implementación actual) o con ellas (propuesta de cambio).
+Como propuesta de cambio, se plantea incorporar el número de descargas como un parámetro adicional para incrementar el score de recomendación. De este modo, cuando un usuario acceda a un dataset, podrá visualizar aquellos conjuntos de datos que, además de ser similares al mismo, cuentan con mayor popularidad, es decir, mayor número de descargas.
+
+En caso de empate entre recomendaciones, se priorizará el score calculado sin considerar las descargas. Asimismo, se habilitará un botón que permitirá al usuario alternar entre las recomendaciones basadas únicamente en la relevancia (implementación actual) y aquellas que incluyen el factor de descargas (propuesta de cambio).
+
 
 #### Flujo de trabajo a seguir
-1. Crear la issue en el kanban empleando la plantilla correspondiente, en este caso enhancements.
 
-2. Ir a_ Github Projects_ y añadir: 
-- Estatus (Pendiente, ya que no se ha iniciado)
-- Responsabilidad (Grupo 2)
-- Priorización (Alta, yq que tendremos que realizarla inmediatamente)
-- Categoría (Enhancement)
-- Persona Asignada (todos los miembros del equipo dos ya que todos participaremos en el cambio)
-- Parent Issue (WI Automatic Recommendations, ya que es un cambio sobre esa funcionalidad)
+##### 1. Crear la issue
+Antes de empezar a ejercutar el cambio, se ha de crear una issue en el proyecto empleando una de las plantillas disponibles. En este caso, se trata de un enhancement por lo que usaremos la plantilla correspondiente.
 
+Una vez creada, iremos al _Github Projects_ del proyecto para añadir valores para:
+- Estatus: En este caso "Pendiente", ya que la tarea aún no se ha iniciado.
+- Responsabilidad: En este caso "Grupo 2", ya que corresponde a nuestro equipo (fitshub-2).
+- Prioridad: En este caso "Alta", ya que tendremos que realizar el cambio inmediatamente.
+- Categoría: En este caso Enhancement, como comentamos anteriormente.
+- Persona Asignada: En este caso todos los miembros del equipo fitshub-2, ya que todos participaremos en el cambio.
+- Parent Issue: Como se trata de una modificación sobre el Work Item "Automatic Recommendations", asignaremos el issue como padre.
 
-3. Creación de rama: Abrir la terminal y ejecutar los siguientes comandos:
+##### 2. Creación de rama:
+Tras haber creado el issue, debemos preparar el entorno para desarrollar el cambio. Para esto crearemos una rama feature task. Abriremos la terminal y ejecutaremos los siguientes comandos:
+
 ```
   git checkout trunk-g2
   git pull
   git checkout -b ft/downloads_in_scoring
 ```
-  Movemos la tarea de Pendiente a En Progreso.
 
-4. Trabajar en los cambios: 
+Una vez que la rama está creada, moveremos la tarea de "Pendiente" a "En Progreso".
 
-Habrá que editar los siguientes archivos, todos en el módulo `dataset`:
+##### 3. Realizar el cambio: 
 
-  * `repositories.py`: Cambiar el método `recommended_datasets` (añadiremos un nuevo parámetro mode y la lógica de suma de descargas a la puntuación, score)
+Para realizar el cambio tendremos que editar los siguientes archivos del módulo `dataset`:
+
+  * `repositories.py`: Tendremos que cambiar el método `recommended_datasets` para añadir un nuevo parámetro `mode`. Adicionalmente, añadiremos la lógica para el nuevo modo que considera las descargas para la puntuación (`score`).
+
 ```python
     def recommended_datasets(self, reference_dataset_id, limit=10, mode="noDownload"):
         ref_dataset = self.get_by_id(reference_dataset_id)
@@ -448,20 +458,22 @@ Habrá que editar los siguientes archivos, todos en el módulo `dataset`:
         return [ds for ds, _, _ in classified_datasets[:limit]]
 ```
 
-  * `services.py`: Añadiremos un nuevo parámetro al servicio, `mode`:
+  * `services.py`: Añadiremos el nuevo parámetro `mode` al servicio para poder cambiarlo:
 ```python
-   def recommended_datasets(self, reference_dataset_id: int, limit: int = 10):
+   def recommended_datasets(self, reference_dataset_id: int, limit: int = 10, mode: string = "noDownload"):
         return self.repository.recommended_datasets(reference_dataset_id=reference_dataset_id, limit=limit, mode=mode)
 ```
+
   * `routes.py`: Añadiremos la gestión del cambio del parámetro a las funciones de rutas (`subdomain_index` y `get_unsynchronized_dataset`)
 
-Añadiremos a ambas:
+Añadiremos a ambas las siguientes líneas de código:
+
 ```python
     enable_scoring = request.args.get("enable_scoring", "false")
     mode = "withDownload" if enable_scoring == "true" else "noDownload"
     recommended_datasets = dataset_service.recommended_datasets(reference_dataset_id=dataset.id, limit=5, mode=mode)
 ```
-   Las funciones tras los cambios quedarían así:
+Las funciones tras los cambios quedarían así:
 ```python
 @dataset_bp.route("/doi/<path:doi>/", methods=["GET"])
 def subdomain_index(doi):
@@ -519,7 +531,8 @@ def get_unsynchronized_dataset(dataset_id):
 
 ```
 
-  * `view_dataset.html`: Añadiremos un botón para poder realizar el cambio desde el frontend.
+  * `view_dataset.html`: Añadiremos un botón para poder realizar el cambio de modo desde el frontend de la aplicación.
+
 ```python
 <div class="card">
             <div class="card-body mb-0 pb-0">
@@ -539,20 +552,35 @@ def get_unsynchronized_dataset(dataset_id):
                     {% for recommendation in recommended_datasets %}
 .......
 ```
-5. Tras los cambios, haremos un test informal para comprobar su funcionamiento. Para esto iniciaremos la aplicación y probaremos la funcionalidad de forma manual. Tras comprobar que funciona, haremos commit de los cambios. El proceso para realizar los commits será: 
+
+##### 4. Testeo informal
+Tras realizar los cambios, ejecutaremos la aplicación:
+```
+flask run
+```
+En la aplicación probaremos la funcionalidad de forma manual para verificar que funciona como se espera.
+
+##### 5. Realizar commit de los cambios
+Tras comprobar que la nueva funcionalidad se ejecuta como se esperaba, haremos commit de los cambios. Para esto corremos los siguientes comandos.
+
+Para asegurarnos de que el formato es el adecuado:
 ```
 ruff check –fix
 ruff format 
+```
+Para realizar el commit usaremos los siguientes comandos. Para el mensaje de commit, haremos uso de conventional commits.
+
+```
 git add .
 git commit -m “feat: Added toggle to consider or not downloads when scoring recommendations”
 ```
 
-6. Pasaremos ahora a la realización de los tests formales: Añadiremos un nuevo test unitario para comprobar la nueva funcionalidad en `test_unit.py`: 
+##### 6. Tests formales:
 
-Primero, copiaremos el test `test_recommendations_combined_scoring` para usarlo como base. Tendremos que cambiar su nombre, el de la comunidad usada y añadiremos descargas automáticas:
+Tras hacer commit de la nueva funcionalidad pasaremos a probarla formalmente. Tendremos que añadir un nuevo test unitario para comprobar la nueva funcionalidad en `test_unit.py`. Para esto, primero copiaremos el test `test_recommendations_combined_scoring` para usarlo como base. Tendremos que cambiar su nombre para adaptarlo al nuevo caso que vamos a probar. Después, actualizaremos los datos y añadiremos las aserciones necesarias para probar la nueva funcionalidad:
 
 ```python
-def test_recommendations_combined_scoring_with_toogle(test_client):
+def test_recommendations_combined_scoring_with_toggle(test_client):
     """
     Test todos los factores (comunidad, tags y autores) en la puntuación.
     """
@@ -653,35 +681,98 @@ def test_recommendations_combined_scoring_with_toogle(test_client):
         assert len(recommendations) >= 2, "Should have recommendations"
         assert recommendations[0].id == candidate2.id, "Dataset matching all factors should rank highest"
 ```
-7. Correr los tests y commit en caso de pasar, modificaciones si no pasan y se corren de nuevo.
 
-8. Push y mergeo de cambios:
+##### 7. Ejecutar los tests
+Ejecutaremos los tests unitarios haciendo uso del siguiente comando para intentar detectar posibles bugs introducidos con el cambio:
+```
+rosemary tests
+```
+
+Si todos los tests se ejecutan y todas las aserciones se cumplen, realizaremos otro commit con los tests:
+
+Para asegurarnos de que el formato es el adecuado:
+```
+ruff check –fix
+ruff format 
+```
+Para realizar el commit usaremos los siguientes comandos. Para el mensaje de commit, haremos uso de conventional commits.
+
+```
+git add .
+git commit -m “test: Added test for dataset recommendations downloads toggle”
+```
+
+En caso de que los tests fallen o alguna aserción no se cumpla se habrá de investigar el error, diagnosticar su causa y solventarlo.
+
+##### 8. Push
+Antes de realizar el push al repositorio, correremos los tests de selenium para tratar de identificar bugs introducidos por nuestro código:
+```
+rosemary selenium
+```
+Este proceso puede tardar unos minutos. Si todos los tests pasan, iniciaremos el proceso de push. En caso contrario, trataremos de diagnosticar el error y solventarlo.
+
+Para realizar el push se correrá el comando:
 ```
 git push
-Mergear los cambios: 
-git checkout trunk-gx
-git merge ft/downloads_in_scoring
-git push (subida de cambios del merge) 
 ```
-9. Mirar las actions que se ejecutan sin problema y comentario sobre resultados.
-10. Lanzar todo al proyecto principal:
+
+##### 9. Proceso de merge
+
+Tras la realización del cambio, lo elevaremos a las ramas correspondientes. Primero elevaremos a la rama `trunk-g2`:
+```
+git checkout trunk-g2
+git pull
+git merge ft/downloads_in_scoring
+```
+En caso necesario, se solventaran los conflictos causados por el merge (en el caso de la presentación del cambio no debería haber ninguno).
+
+Tras el merge y antes de hacer el push al repositorio deberán correrse de nuevo los test de selenium en el caso de que se hayan añadido funcionalidades entre la creación de la rama y el merge.
+
+Finalmente, realizaremos el push:
+```
+git push
+```
+Cuando el push haya finalizado, en el repositorio se correrán las siguientes acciones:
+- Codacy CI: Realiza un análisis estático automático del proyecto.
+- Conventional Commits Syntax Checker: Se asegura que los mensajes de commit siguen Conventional Commits, esto también se realiza en el pre-commit.
+- Pytest: Ejecuta los tests unitarios y de integración del proyecto.
+- Python Lint: Comprueba que el nuevo código cumple el estilo del proyecto.
+
+Si alguna de estas acciones falla, se deberá encontrar la causa y corregirla.
+
+Normalmente, en este paso se cambiará la tarea de "En Progreso" a "Hecho".
+
+Tras esto, se elevará el código a `integration-trunk` siguiendo el mismo proceso. Normalmente, el código en `trunk-g2` se eleva al `integration-trunk` cuando un WI se considera terminado y testeado por completo.
 ```
 git checkout integration-trunk
-git merge trunk-gx
-git push
-git checkout main
-git pull 
-git merge integration-trunk
+git pull
+git merge trunk-g2
+```
+Se ejecutaran los test de selenium de nuevo y se realizará el push:
+```
 git push
 ```
-11. Si el commit anterior al merge ha sido un fix: o feat:, creará automáticamente la tag y la release. Si no, creación manual.
+Una vez más, nos aseguraremos de que todas las acciones se han ejecutado sin errores antes de continuar.
 
-12. Una vez todo esta lanzado correctamente, mover la tarea a Hecho y borrar la rama trabajada.
+Finalmente, elevaremos el código a main. Normalmente, esto solo se realiza cuando se tiene un incremento del proyecto (para un milestone) o cuando hay que corregir un bug. Para esto:
 
+```
+git checkout main
+git pull
+git merge integration-trunk
+```
+Se ejecutaran los test de selenium de nuevo. Realizaremos un commit de merge iniciado por la palabra feat.
+```
+git commit -m "feat: Merge automatic dataset recommendation download toggle"
+git push
+```
+De nuevo correran las acciones anteriores. Adicionalmente se ejecutará una acción que realizará automáticamente el versionado de la rama y creará una release del proyecto usando versionado semántico. Dado que el último commit empieza por "feat", se aumentará la major version del proyecto.
 
-**Comentarios:** Si dispusieramos de más tiempo:
-* Correríamos los tests de Selenium antes de cada merge y que no necesitamos correr ruff al ser un merge limpio.
-* En algunos pushes no se esperará a la compleción de las Actions por la duración de estas y el tiempo del que disponemos.
+##### 10. Limpieza final:
+Una vez la modificación haya sido exitosa, eliminaremos la rama de feature task:
+```
+git branch -d ft/downloads_in_scoring
+```
 
 ### Conclusiones y trabajo futuro
 Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
