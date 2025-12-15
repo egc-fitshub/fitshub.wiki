@@ -49,58 +49,153 @@ Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las ve
 
 Ejercicio de propuesta de cambio
 
-Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información que es relevante. Los campos que añadiremos serán el rol del usuario, (ya que hemos realizado el WI [Work Item- Admin Roles](https://github.com/egc-fitshub/fitshub/issues/14))y si el usuario tiene activada la autenticación en dos pasos (ya que realizamos el WI [Work Item- Two-factor authentication (2FA)](https://github.com/egc-fitshub/fitshub/issues/9).
+
+Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información relevante. Los campos que añadiremos serán:
+
+* **Rol del usuario**, ya que hemos realizado el WI [[Work Item- Admin Roles](https://github.com/egc-fitshub/fitshub/issues/14)](https://github.com/egc-fitshub/fitshub/issues/14).
+* **Estado de la autenticación en dos pasos (2FA)**, ya que realizamos el WI [[Work Item- Two-factor authentication (2FA)](https://github.com/egc-fitshub/fitshub/issues/9)](https://github.com/egc-fitshub/fitshub/issues/9).
 
 Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
 
-Primero crearemos la issue en el kanban de seguimiento y seleccionaremos la plantilla de 
-ENHANCEMENTS. En dicha plantilla, añadiremos a la issue el estado, la responsabilidad, la priorización, la categoría, la persona asignada. Destacar que en este caso,debido al alcance de la issue no tiene Parent issue.
+---
 
-Segundo, abriremos un terminal en el directorio del proyecto en el cual empezaremos a aplicar los siguientes comandos:
- 
-Comprobar en qué rama estamos
+## 1. Creación de la issue
+
+Primero, crearemos la issue en el **kanban de seguimiento** y seleccionaremos la plantilla de **ENHANCEMENTS**. En dicha plantilla añadiremos:
+
+* Estado
+* Responsabilidad
+* Priorización
+* Categoría
+* Persona asignada
+
+> Destacar que, en este caso, debido al alcance de la issue, **no tiene Parent issue**.
+
+---
+
+## 2. Preparación del entorno
+
+Segundo, abriremos un terminal en el directorio del proyecto y aplicaremos los siguientes comandos:
+
+### Comprobar la rama actual
+
+```bash
 git branch
-En caso de no estar en la rama trunk-g1 aplicaremos el siguiente comando 
--git checkout trunk-g1
+```
 
-Para crear nuestra nueva rama, aplicaremos el comando
+En caso de no estar en la rama `trunk-g1`, aplicaremos:
 
--git checkout -b “ft/enhance_profile_summary”
+```bash
+git checkout trunk-g1
+```
 
-Luego, en el tablero kanban, moveremos la issue al estado “En progreso”
+### Crear una nueva rama
 
-A partir de este punto, vamos a empezar con los cambios. Primero, en la parte de backend, debemos añadir en el apartado de rutas una nueva variable que registrara el estado del 2FA. Luego, la añadiremos a los valores que la ruta envía al frontend. 
+```bash
+git checkout -b ft/enhance_profile_summary
+```
 
-Por otro lado, con respecto al frontend, añadiremos dos líneas, una por cada nuevo campo para que se muestran ( no se debe realizar nada extra para el campo del rol ya que actualmente, ya se pasa el perfil completo del usuario)
+Luego, en el tablero kanban, moveremos la issue al estado **“En progreso”**.
 
-Ahora, pondremos a funcionar el proyecto y comprobaremos que todo funciona viendo los dos nuevos campos. El siguiente paso, es aplicar los comandos para ayudarnos con el formato y estilo del código.  
-- ruff check –fix
-- ruff format
+---
 
-Justo después, procederemos a hacer el commit a la rama ejecutando lo siguiente 
--git add .
--git commit -m “mensaje (debe seguir conventional commits”
+## 3. Implementación de cambios
 
-Después de esto, modificaremos el test de profile necesario para que se ajuste a el nuevo número de parámetros. Luego los ejecutamos con el comando 
--rosemary test profile
+### Backend
 
-Ahora realizamos un commit de los tests y lo insertamos en el proyecto remoto con 
--git push
+* Añadir en el apartado de **rutas** una nueva variable que registre el estado del **2FA**.
+* Añadir esta variable a los valores que la ruta envía al **frontend**.
 
-Finalmente, nos queda solo mergear los cambios hasta main por lo que realizaremos la siguiente secuencia de comandos para ir de rama en rama siguiendo el esquema de ramas:
--git checkout trunk-g1
--git merge ft/
--git push
+### Frontend
 
-En este punto, tenemos que comprobar que todas las github actions pasan correctamente y podremos marcar la tarea como hecho. Una vez ocurra esto, podemos continuar con la siguiente secuencia:
--git checkout integration-trunk
--git merge trunk-g1
--git push
-(se vuelven a ejecutar las actions)
--git checkout main 
--git merge integration-trunk
--git push
+* Añadir **dos líneas**, una por cada nuevo campo, para que se muestren:
 
-Finalmente, después de la modificación haya sido exitosa, tendremos que borrar la rama ft/ enhance_profile_summary 
+  * Rol del usuario
+  * Estado del 2FA
+
+> No se debe realizar nada extra para el campo del **rol**, ya que actualmente se pasa el perfil completo del usuario.
+
+---
+
+## 4. Verificación y formateo
+
+Pondremos en funcionamiento el proyecto y comprobaremos que todo funciona correctamente visualizando los dos nuevos campos.
+
+A continuación, aplicaremos los comandos para formato y estilo del código:
+
+```bash
+ruff check --fix
+ruff format
+```
+
+---
+
+## 5. Commit de los cambios
+
+Realizamos el commit en la rama:
+
+```bash
+git add .
+git commit -m "mensaje (debe seguir conventional commits)"
+```
+
+---
+
+## 6. Actualización y ejecución de tests
+
+* Modificaremos el **test de profile** necesario para que se ajuste al nuevo número de parámetros.
+* Ejecutaremos los tests con:
+
+```bash
+rosemary test profile
+```
+
+Luego, realizamos un commit de los tests y subimos los cambios al repositorio remoto:
+
+```bash
+git push
+```
+
+---
+
+## 7. Proceso de merge
+
+### Merge a `trunk-g1`
+
+```bash
+git checkout trunk-g1
+git merge ft/enhance_profile_summary
+git push
+```
+
+En este punto, comprobaremos que todas las **GitHub Actions** pasan correctamente y marcaremos la tarea como **hecha**.
+
+### Merge a `integration-trunk`
+
+```bash
+git checkout integration-trunk
+git merge trunk-g1
+git push
+```
+
+> Se vuelven a ejecutar las GitHub Actions.
+
+### Merge a `main`
+
+```bash
+git checkout main
+git merge integration-trunk
+git push
+```
+
+---
+
+## 8. Limpieza final
+
+Una vez la modificación haya sido exitosa, eliminaremos la rama de feature:
+
+```bash
+git branch -d ft/enhance_profile_summary
+```
 ### Conclusiones y trabajo futuro
 Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
