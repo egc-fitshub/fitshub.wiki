@@ -46,6 +46,62 @@ Debe dar una visión general del proceso que ha seguido enlazándolo con las her
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 ### Ejercicio de propuesta de cambio
-Se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
+
+Ejercicio de propuesta de cambio
+
+Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información que es relevante. Los campos que añadiremos serán el rol del usuario, (ya que hemos realizado el WI [Work Item- Admin Roles](https://github.com/egc-fitshub/fitshub/issues/14))y si el usuario tiene activada la autenticación en dos pasos (ya que realizamos el WI [Work Item- Two-factor authentication (2FA)](https://github.com/egc-fitshub/fitshub/issues/9).
+
+Para ello, vamos a seguir los pasos que hemos seguido durante todo el proyecto:
+
+Primero crearemos la issue en el kanban de seguimiento y seleccionaremos la plantilla de 
+ENHANCEMENTS. En dicha plantilla, añadiremos a la issue el estado, la responsabilidad, la priorización, la categoría, la persona asignada. Destacar que en este caso,debido al alcance de la issue no tiene Parent issue.
+
+Segundo, abriremos un terminal en el directorio del proyecto en el cual empezaremos a aplicar los siguientes comandos:
+ 
+Comprobar en qué rama estamos
+git branch
+En caso de no estar en la rama trunk-g1 aplicaremos el siguiente comando 
+git checkout trunk-g1
+
+Para crear nuestra nueva rama, aplicaremos el comando
+
+git checkout -b “ft/enhance_profile_summary”
+
+Luego, en el tablero kanban, moveremos la issue al estado “En progreso”
+
+A partir de este punto, vamos a empezar con los cambios. Primero, en la parte de backend, debemos añadir en el apartado de rutas una nueva variable que registrara el estado del 2FA. Luego, la añadiremos a los valores que la ruta envía al frontend. 
+
+Por otro lado, con respecto al frontend, añadiremos dos líneas, una por cada nuevo campo para que se muestran ( no se debe realizar nada extra para el campo del rol ya que actualmente, ya se pasa el perfil completo del usuario)
+
+Ahora, pondremos a funcionar el proyecto y comprobaremos que todo funciona viendo los dos nuevos campos. El siguiente paso, es aplicar los comandos para ayudarnos con el formato y estilo del código.  
+- ruff check –fix
+- ruff format
+
+Justo después, procederemos a hacer el commit a la rama ejecutando lo siguiente 
+git add .
+git commit -m “mensaje (debe seguir conventional commits”
+
+Después de esto, modificaremos el test de profile necesario para que se ajuste a el nuevo número de parámetros. Luego los ejecutamos con el comando 
+ rosemary test profile
+
+Ahora realizamos un commit de los tests y lo insertamos en el proyecto remoto con 
+git push
+
+Finalmente, nos queda solo mergear los cambios hasta main por lo que realizaremos la siguiente secuencia de comandos para ir de rama en rama siguiendo el esquema de ramas 
+
+git checkout trunk-g1
+git merge ft/
+git push
+
+En este punto, tenemos que comprobar que todas las github actions pasan correctamente y podremos marcar la tarea como hecho. Una vez ocurra esto, podemos continuar con la siguiente secuencia 
+git checkout integration-trunk
+git merge trunk-g1
+git push
+(se vuelven a ejecutar las actions)
+git checkout main 
+git merge integration-trunk
+git push
+
+Finalmente, después de la modificación haya sido exitosa, tendremos que borrar la rama ft/ enhance_profile_summary 
 ### Conclusiones y trabajo futuro
 Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
