@@ -134,6 +134,317 @@ Debe dar una visión general del proceso que ha seguido enlazándolo con las her
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 ### Ejercicio de propuesta de cambio
-Se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
+Como propuesta de cambio se presentará la adición de la consideración de las descargas como parámetro de incremento de score de recomendación. Es decir, el usuario, al entrar a un dataset, podrá ver los datasets que más relación tienen con este y además son populares (tienen descargas). En caso de empate, se considerará el score sin descargas. Se habilitará un botón para que el usuario pueda decidir entre las recomendaciones sin descargas (implementación actual) o con ellas (propuesta de cambio).
+
+#### Flujo de trabajo a seguir
+1. Crear la issue en el kanban empleando la plantilla ENHANCEMENTS
+
+2. Ir a Projects y añadir: Estatus (Pendiente), Responsabilidad (Grupo 2), Priorización (Alta), Categoría (Enhancement), Persona Asignada (Grupo 2 Completo), Parent Issue (WI Recommendations)
+
+
+3. Creación de rama: Abrir la terminal y ejecutar los siguientes comandos:
+```
+  git checkout trunk-g2
+  git checkout -b ft/downloads_in_scoring
+```
+  Movemos la tarea de Pendiente a En Progreso
+
+4. Trabajar en los cambios: Archivos a editar (todo en módulo dataset):
+  * repositories.py: Cambiar recommended_datasets (adición nuevo parámetro mode y adición lógica de suma de descargas al score)
+```python
+    def recommended_datasets(self, reference_dataset_id, limit=10, mode="noDownload"):
+        ref_dataset = self.get_by_id(reference_dataset_id)
+        if not ref_dataset or not ref_dataset.ds_meta_data:
+            return []
+
+        ref_tags = set()
+        if ref_dataset.ds_meta_data.tags:
+            ref_tags = set(tag.strip().lower() for tag in ref_dataset.ds_meta_data.tags.split(",") if tag.strip())
+
+        ref_authors = set()
+        if ref_dataset.ds_meta_data.authors:
+            ref_authors = set(author.id for author in ref_dataset.ds_meta_data.authors)
+
+        community_repo = CommunityDataSetRepository()
+        ref_community_associations = community_repo.get_approved_communities_associated_to_dataset(reference_dataset_id)
+        ref_communities = set(assoc.community_id for assoc in ref_community_associations)
+
+        all_candidates = (
+            self.session.query(DataSet)
+            .join(DSMetaData, DataSet.ds_meta_data_id == DSMetaData.id)
+            .filter(DataSet.id != reference_dataset_id)
+            .filter(DSMetaData.dataset_doi.isnot(None))
+            .all()
+        )
+
+        classified_datasets = []
+        for dataset in all_candidates:
+            score = 0.0
+
+            if dataset.ds_meta_data and dataset.ds_meta_data.authors:
+                for author in dataset.ds_meta_data.authors:
+                    if author.id in ref_authors:
+                        score += 1.5
+
+            if dataset.ds_meta_data and dataset.ds_meta_data.tags:
+                candidate_tags = set(tag.strip().lower() for tag in dataset.ds_meta_data.tags.split(",") if tag.strip())
+                shared_tags_count = len(ref_tags & candidate_tags)
+                score += shared_tags_count * 2.0
+
+            candidate_community_associations = community_repo.get_approved_communities_associated_to_dataset(dataset.id)
+            candidate_communities = set(assoc.community_id for assoc in candidate_community_associations)
+            shared_communities_count = len(ref_communities & candidate_communities)
+            score += shared_communities_count * 2.5
+
+            if score > 0:
+                download_count = (
+                    self.session.query(func.count(DSDownloadRecord.id))
+                    .filter(DSDownloadRecord.dataset_id == dataset.id)
+                    .scalar()
+                    or 0
+                )
+                if mode == "noDownload":
+                    classified_datasets.append((dataset, score, download_count))
+                else:
+                    scoreWDownloads = score + (download_count * 0.001)
+                    classified_datasets.append((dataset, scoreWDownloads, score))
+
+        classified_datasets.sort(key=lambda x: (x[1], x[2]), reverse=True)
+
+        return [ds for ds, _, _ in classified_datasets[:limit]]
+```
+
+  * services.py: Añadir nuevo parámetro al servicio
+```python
+   def recommended_datasets(self, reference_dataset_id: int, limit: int = 10):
+        return self.repository.recommended_datasets(reference_dataset_id=reference_dataset_id, limit=limit, mode=mode)
+```
+  * routes.py: Añadir gestión del cambio del parámetro a las funciones de rutas (subdomain_index y get_unsynchronized_dataset)
+Adición a ambas:
+```python
+    enable_scoring = request.args.get("enable_scoring", "false")
+    mode = "withDownload" if enable_scoring == "true" else "noDownload"
+    recommended_datasets = dataset_service.recommended_datasets(reference_dataset_id=dataset.id, limit=5, mode=mode)
+```
+   Funciones cambiadas:
+```python
+@dataset_bp.route("/doi/<path:doi>/", methods=["GET"])
+def subdomain_index(doi):
+    # Check if the DOI is an old DOI
+    new_doi = doi_mapping_service.get_new_doi(doi)
+    if new_doi:
+        # Redirect to the same path with the new DOI
+        return redirect(url_for("dataset.subdomain_index", doi=new_doi), code=302)
+
+    # Try to search the dataset by the provided DOI (which should already be the new one)
+    ds_meta_data = dsmetadata_service.filter_by_doi(doi)
+
+    if not ds_meta_data:
+        abort(404)
+
+    # Get dataset
+    dataset = ds_meta_data.data_set
+
+    enable_scoring = request.args.get("enable_scoring", "false")
+    mode = "withDownload" if enable_scoring == "true" else "noDownload"
+    recommended_datasets = dataset_service.recommended_datasets(reference_dataset_id=dataset.id, limit=5, mode=mode)
+
+    # Save the cookie to the user's browser
+    user_cookie = ds_view_record_service.create_cookie(dataset=dataset)
+    resp = make_response(
+        render_template(
+            "dataset/view_dataset.html",
+            dataset=dataset,
+            recommended_datasets=recommended_datasets,
+        )
+    )
+    resp.set_cookie("view_cookie", user_cookie)
+
+    return resp
+
+
+@dataset_bp.route("/dataset/unsynchronized/<int:dataset_id>/", methods=["GET"])
+@login_required
+def get_unsynchronized_dataset(dataset_id):
+    # Get dataset
+    dataset = dataset_service.get_unsynchronized_dataset(current_user.id, dataset_id)
+
+    if not dataset:
+        abort(404)
+
+    enable_scoring = request.args.get("enable_scoring", "false")
+    mode = "withDownload" if enable_scoring == "true" else "noDownload"
+    recommended_datasets = dataset_service.recommended_datasets(reference_dataset_id=dataset.id, limit=5, mode=mode)
+
+    return render_template(
+        "dataset/view_dataset.html",
+        dataset=dataset,
+        recommended_datasets=recommended_datasets,
+    )
+
+```
+
+  * view_dataset.html: Adición de botón para el cambio
+    Botón + Lógica:
+```python
+<div class="card">
+            <div class="card-body mb-0 pb-0">
+                <h3> Related datasets </h3>
+                <div class="button mb-2">
+                {% set enable_scoring = request.args.get('enable_scoring', 'false') %}
+                {% set next_state = 'false' if enable_scoring == 'true' else 'true' %}
+                <a href="{{ url_for(request.endpoint, enable_scoring=next_state, **request.view_args) }}"
+                   style="border-radius: 5px;"
+                   class="btn {{ 'btn-primary' if enable_scoring == 'true' else 'btn-outline-secondary' }} btn-sm">
+                    Count downloads
+                </a>
+            </div>
+            </div>
+            <div class="card-body mt-0 pt-0 pb-3">
+                {% if recommended_datasets %}
+                    {% for recommendation in recommended_datasets %}
+.......
+```
+5. Tras los cambios, haremos un test informal para comprobar su funcionamiento y, tras comprobar que funciona, commitearemos. Para los commits en general haremos: 
+```
+ruff check –fix
+ruff format 
+git add .
+git commit -m “feat: Cambio descargas en scoring”
+```
+
+6. Pasaremos ahora a los tests: Adición de nuevo test para comprobar la nueva función en test_unit.py: Copiar test test_recommendations_combined_scoring, cambiar nombre test y de community testeada y añadir descargas automáticas
+```html
+def test_recommendations_combined_scoring_with_toogle(test_client):
+    """
+    Test todos los factores (comunidad, tags y autores) en la puntuación.
+    """
+    with test_client.application.app_context():
+        unique_email = f"test_{uuid.uuid4().hex[:8]}@example.com"
+        user = User(email=unique_email, password="password")
+        db.session.add(user)
+        db.session.flush()
+
+        profile = UserProfile(user_id=user.id, name="Test", surname="User")
+        db.session.add(profile)
+
+        community = Community(name="Download Test Community", description="Test")
+        db.session.add(community)
+        db.session.flush()
+
+        ref_metadata = DSMetaData(
+            title="Combined Scoring Reference",
+            description="Test",
+            publication_type=PublicationType.NONE,
+            tags="machine learning,ai",
+        )
+        db.session.add(ref_metadata)
+        db.session.flush()
+
+        ref_author = Author(
+            name="John Doe",
+            affiliation="University",
+            ds_meta_data_id=ref_metadata.id,
+        )
+        db.session.add(ref_author)
+
+        ref_dataset = DataSet(user_id=user.id, ds_meta_data_id=ref_metadata.id)
+        db.session.add(ref_dataset)
+        db.session.flush()
+
+        ref_assoc = CommunityDataSet(
+            community_id=community.id,
+            dataset_id=ref_dataset.id,
+            status=CommunityDataSetStatus.ACCEPTED,
+        )
+        db.session.add(ref_assoc)
+
+        candidate1_metadata = DSMetaData(
+            title="All Factors Match",
+            description="Test",
+            publication_type=PublicationType.NONE,
+            dataset_doi="10.1234/all",
+            tags="machine learning,ai,deep learning",
+        )
+        db.session.add(candidate1_metadata)
+        db.session.flush()
+
+        candidate1_author = Author(
+            name="John Doe",
+            affiliation="University",
+            ds_meta_data_id=candidate1_metadata.id,
+        )
+        db.session.add(candidate1_author)
+
+        candidate1 = DataSet(user_id=user.id, ds_meta_data_id=candidate1_metadata.id)
+        db.session.add(candidate1)
+        db.session.flush()
+
+        c1_assoc = CommunityDataSet(
+            community_id=community.id,
+            dataset_id=candidate1.id,
+            status=CommunityDataSetStatus.ACCEPTED,
+        )
+        db.session.add(c1_assoc)
+
+        candidate2_metadata = DSMetaData(
+            title="Only Tags Match",
+            description="Test",
+            publication_type=PublicationType.NONE,
+            dataset_doi="10.1234/tags",
+            tags="machine learning",
+        )
+        db.session.add(candidate2_metadata)
+        db.session.flush()
+
+        candidate2 = DataSet(user_id=user.id, ds_meta_data_id=candidate2_metadata.id)
+        db.session.add(candidate2)
+        db.session.flush()
+
+        downloads = [
+            DSDownloadRecord(
+                dataset_id=candidate2.id, download_date=datetime.now(timezone.utc), download_cookie=f"c_{i}"
+            )
+            for i in range(10001)
+        ]
+        db.session.add_all(downloads)
+        db.session.commit()
+
+        repo = repositories.DataSetRepository()
+        recommendations = repo.recommended_datasets(ref_dataset.id, limit=10, mode="withDownload")
+
+        assert len(recommendations) >= 2, "Should have recommendations"
+        assert recommendations[0].id == candidate2.id, "Dataset matching all factors should rank highest"
+```
+7. Correr los tests y commit en caso de pasar, modificaciones si no pasan y se corren de nuevo.
+
+8. Push y mergeo de cambios:
+```
+git push
+Mergear los cambios: 
+git checkout trunk-gx
+git merge ft/downloads_in_scoring
+git push (subida de cambios del merge) 
+```
+9. Mirar las actions que se ejecutan sin problema y comentario sobre resultados.
+10. Lanzar todo al proyecto principal:
+```
+git checkout integration-trunk
+git merge trunk-gx
+git push
+git checkout main
+git pull 
+git merge integration-trunk
+git push
+```
+11. Si el commit anterior al merge ha sido un fix: o feat:, creará automáticamente la tag y la release. Si no, creación manual.
+
+12. Una vez todo esta lanzado correctamente, mover la tarea a Hecho y borrar la rama trabajada.
+
+
+** Comentarios: ** Si dispusieramos de más tiempo:
+* Correríamos los tests de Selenium antes de cada merge y que no necesitamos correr ruff al ser un merge limpio.
+* En algunos pushes no se esperará a la compleción de las Actions por la duración de estas y el tiempo del que disponemos.
+
 ### Conclusiones y trabajo futuro
 Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
