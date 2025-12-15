@@ -88,15 +88,24 @@ Extiende el modelo de datos de los usuarios, añadiendo a cada usuario un perfil
 ### Cambios desarrollados para el proyecto: 
 Los cambios desarrollados por el grupo FitsHub-1 son los siguientes: 
 
+
 #### Implementación del módulo Fakenodo:
 
+La implementación de este módulo fue realizada para el M2. Para ello, se simularon las funcionalidades necesarias provenientes de Zenodo, es decir, la de prueba de conexión, la creación de una deposición, la subida de archivos, la publicación de una deposición y la obtención de un DOI. Este servicio, fue configurado como un módulo más de la aplicación, expuesto a través de la API de Flask del propio FitsHub.
+
 #### Recuperación de contraseña:
+
+La recuperación de contraseña permite al usuario solicitar un enlace de restablecimiento a través de `GET/POST/forgot-password`. Se valida el e-mail ingresado y si se encuentra registrado en el sistema, genera un token seguro con expiración de 1 hora. A su vez, se envía un correo electrónico empleando Mailhog, con el link de restablecimiento. Este link también es perecedero ya que depende del token. 
+
+El enlace apunta a `GET/POST/reset-password/<token> `donde, tras verificar el token y la validez temporal, el usuario establece una nueva contraseña y queda autenticado para seguir usando la plataforma. 
 
 #### Exploración por comunidades:
 
 #### Integración de Elasticsearch en la búsqueda:
 
-Para el desarrollo de este módulo, se partió usando la referencia del código fuente proporcionado por la distribución oficial de [UVLHub](https://github.com/diverso-lab/uvlhub) (bajo licencia LGPL v3), para la configuración de la comunicación con el motor de búsqueda y las funciones necesarias para realizar el indexado de los datos iniciales. Se crearon y refinaron los algoritmos de indexado y búsqueda, permitiendo consultas anidadas para la obtención de resultados más certeros sobre la información de los autores de los datasets, así como por nombre, descripción, fecha, *PublicationType* o tags, entre otros atributos, así como la interfaz de usuario dinámica para la obtención de resultados. Se aseguró la interoperabilidad de la funcionalidad en distintos entornos de desarrollo (entornos locales, en Docker y Vagrant). Se modificó además el script de entrypoint para el desarrollo, haciendo que el indexado de los datos iniciales se produjese al levantar los contenedores. Además, se documentaron las instrucciones necesarias para levantar la instancia de ElasticSearch en entornos locales, necesaria para el funcionamiento de la aplicación, en el README.MD del proyecto. 
+Para el desarrollo de este módulo, se partió usando la referencia del código fuente proporcionado por la distribución oficial de [UVLHub](https://github.com/diverso-lab/uvlhub) (bajo licencia LGPL v3), para la configuración de la comunicación con el motor de búsqueda y las funciones necesarias para realizar el indexado de los datos iniciales. Se crearon y refinaron los algoritmos de indexado y búsqueda, permitiendo consultas anidadas para la obtención de resultados más certeros sobre la información de los autores de los datasets, así como por nombre, descripción, fecha, *PublicationType* o tags, entre otros atributos, así como la interfaz de usuario dinámica para la obtención de resultados. Se modificó también el módulo `dataset` para indexar los datasets al subirlos, haciéndolos visibles para el algoritmo de búsqueda. 
+
+ Se aseguró la interoperabilidad de la funcionalidad en distintos entornos de desarrollo (entornos locales, en Docker y Vagrant). Se modificó además el script de entrypoint para el desarrollo, haciendo que el indexado de los datos iniciales se produjese al levantar los contenedores. Además, se documentaron las instrucciones necesarias para levantar la instancia de ElasticSearch en entornos locales, necesarias para el funcionamiento de la aplicación, en el README.MD del proyecto. 
 
 #### Gestión de roles por el administrador:
 
