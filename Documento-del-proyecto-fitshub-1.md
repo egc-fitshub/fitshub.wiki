@@ -37,7 +37,33 @@ El equipo fitshub-1 se ha coordinado con el equipo fitshub-2
 * [fitshub-2](https://github.com/orgs/egc-fitshub/teams/group-2): La integración entre ambos equipos ha consistido en la integración de Mailhog (fitshub-2) con el envío de e-mails de recuperación de contraseña (fitshub-1), así como de la división de los WIs obligatorios, siendo fakenodo responsabilidad de fitshub-1 y la migración de UVLHub a FITSHub de fitshub-2. Estos WIs tuvieron que integrarse entre sí. Finalmente, se hizo uso de las comunidades (fitshub-g1) para priorizar los datasets en los WIs Trending Datasets y Recomendaciones Automáticas (fitshub-g2)
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
-Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. 
+
+**fitshub** es una plataforma colaborativa y un repositorio de modelos en formato **FITS (Flexible Image Transport System)**, diseñada específicamente para su uso en bases de datos astronómicas. La elección del formato FITS se debe a que es el estándar en astronomía para el almacenamiento, transmisión y procesamiento de datos científicos, ya que permite manejar estructuras multidimensionales complejas y almacenar metadatos detallados, como información fotométrica, espacial y de calibración instrumental.
+
+Este proyecto parte como una evolución y mejora del repositorio [UVLhub](https://github.com/EGCETSII/uvlhub) proporcionado en la asignatura. A partir de dicha base, se ha desarrollado una versión extendida que incorpora la migración de los modelos del formato UVL a FITS. Además, se ha integrado un clon funcional de Zenodo (Fakenodo), mockeando la funcionalidad del mismo.
+
+Aparte de las mejoras funcionales requeridas, **el proyecto se ha centrado principalmente en la automatización de procesos**, con el objetivo de garantizar un desarrollo más **eficiente**. Para ello, se ha implementado un conjunto de estrategias y herramientas orientadas a asegurar una **integración y despliegue continuos (CI/CD)**:
+
+* **Plantillas de Issues:** Se han definido cinco tipos distintos de plantillas para facilitar y estandarizar la creación de issues. Estas cubren tareas de documentación, mejoras, incidencias, flujos de trabajo e ítems de trabajo, permitiendo una gestión más clara y homogénea del proyecto.
+* **Gestión de tareas:** Se utiliza un tablero Kanban mediante GitHub Projects, en el que se refleja la prioridad de cada cambio, su estado actual, el tipo de tarea y los miembros del equipo asignados, favoreciendo el seguimiento y la coordinación del trabajo. Ambos equipos participantes utilizan el mismo tablero, aunque existe una clara distinción del trabajo asignado y realizado por cada uno.
+* **Flujos de trabajo automatizados:** A través de _GitHub Actions_, se han configurado múltiples workflows que se ejecutan de forma automática según los eventos definidos:
+  * En el ámbito de _integración continua_, se incluyen workflows para:
+    * Codacy, asegurando la calidad del código y la cobertura de pruebas. Se ejecuta con cualquier push a las ramas trunk y main.
+    * Conventional Commits, validando el formato de los mensajes de commit. Se ejecuta con cualquier push a cualquier rama.
+    * Linting, mediante Ruff, para mantener un estilo de código consistente. Se ejecuta con cualquier push a cualquier rama.
+    * Pytest, verificando la correcta ejecución de la batería de pruebas. Se ejecuta con cualquier push a las ramas trunk y main.
+    * Release, generando automáticamente versiones etiquetadas al realizar un push a la rama principal (main).
+  * Para el _despliegue continuo_, se han definido workflows que permiten el despliegue automático de la aplicación en _Render_ y la publicación de una imagen del proyecto en _DockerHub_. En el caso de _Render_, existen cuatro instancias desplegadas: una para cada rama trunk de cada equipo, una para la rama de integración y otra para main. En _DockerHub_, la imagen se publica únicamente cuando se genera una nueva release.
+  * Adicionalmente, se ha incorporado un workflow de notificaciones vía _Telegram_, que informa al equipo cada vez que se ejecuta alguno de estos procesos automáticos.
+* **Pre-commit:** El proyecto incluye un archivo de configuración de pre-commit, que valida el formato de los mensajes de commit, reforzando y complementando el uso de Conventional Commits dentro del flujo de CI.
+* **Pre-push:** Se incluye un archivo de configuración de pre-push, que valida que todos los tests unitarios y de integración se ejecuten correctamente antes de realizar un push, reforzando el flujo de Pytest dentro del CI.
+* **Scripts de ejecución:** Se hace uso del script run.py, que facilita el despliegue local del proyecto, permitiendo su ejecución tanto mediante Docker como mediante Vagrant, según las necesidades del desarrollador. Además, mediante el uso de argumentos, ofrece distintos casos de uso, como la detención de todos los contenedores Docker en ejecución.
+* **Pruebas automatizadas:** Se han desarrollado tests para todas las nuevas funcionalidades implementadas, asegurando su correcta integración con el resto del sistema y permitiendo verificar que cumplen con los requisitos establecidos y funcionan conforme a lo esperado.
+
+Tenemos que destacar que la **colaboración con el equipo de fitshub-2** ha sido un factor clave en el desarrollo del proyecto, impulsando la implementación de diversas configuraciones y herramientas destinadas a asegurar la correcta integración entre ambos sistemas. En este contexto, se ha demostrado que la definición de una estrategia de ramificación (branching strategy) clara y bien estructurada permite a ambos equipos integrar sus aportaciones de forma ordenada, reduciendo significativamente la aparición de conflictos y facilitando el trabajo paralelo.
+
+Asimismo, aunque la comunicación directa ha sido fundamental para la coordinación general entre los equipos, la adopción de un sistema de integración continua ha permitido automatizar gran parte del proceso de validación y verificación del código. Esto ha hecho posible que la integración entre ambos proyectos se realice incluso sin una comunicación constante, aumentando la eficiencia y minimizando errores derivados de la integración manual.
+
 ## Descripción del sistema
 El sistema resultante del proyecto FitsHub es un repositorio de modelos en formato FITS (Flexible Image Transport System), diseñados para astronomía. Se trata de un fork de la versión educativa del proyecto [UVLHub](https://github.com/EGCETSII/uvlhub), diseñado bajo una arquitectura modular para garantizar escalabilidad y mantenibilidad. El núcleo de la solución se basa en el framework **Flask**, integrando servicios de persistencia, indexación y simulación de entornos externos.
 
