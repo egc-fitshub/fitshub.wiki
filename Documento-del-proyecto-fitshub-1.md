@@ -112,7 +112,10 @@ Para el desarrollo de este módulo, se partió usando la referencia del código 
 #### Creación de comunidades:
 
 Para el desarrollo de este módulo se partió usando el comando *rosemary make:module community* proporcionado en la distribución oficial de [UVLHUB](https://github.com/diverso-lab/uvlhub), y a partir de ahí se empezó a desarrollar. Podemos diferenciar dos clases distinta tanto para el servicio, como para los modelos, como para el repositorio. Esto se debe a que se diferencia entre **Community** y **CommunityDataSet**, puesto que **Community** presenta dos relaciones *ManyToMany* (para los moderadores y para los datasets) y una de ellas tiene un atributo más aparte de la relación, por ello la necesidad de esta tabla intermedia. 
-Este cambio presenta la siguiente funcionalidad: se puede proponer un **dataset** para formar parte de una comunidad por cualquier usuario (autenticado indistintamente del rol, o no autenticado); se puede crear una comunidad añadiendo un logo que indistintamente del tamaño se redimensionará; se puede editar y borrar la comunidad; se puede editar los moderadores (**curators**) de la comunidad, tanto para añadir como para eliminarlos; también se puede abandonar la comunidad (a excepción de si eres el último moderador); por último se pueden visualizar los **datasets** aceptados y los pendientes de aceptación, pudiendo aceptarlos o rechazarlos. Todos los cambios referentes a la moderación de comunidades es exclusivo para los usuarios con rol de administrador o moderador
+
+Este cambio presenta la siguiente funcionalidad: se puede proponer un **dataset** para formar parte de una comunidad por cualquier usuario (autenticado indistintamente del rol, o no autenticado); se puede crear una comunidad añadiendo un logo que indistintamente del tamaño se redimensionará; se puede editar y borrar la comunidad; se puede editar los moderadores (**curators**) de la comunidad, tanto para añadir como para eliminarlos; también se puede abandonar la comunidad (a excepción de si eres el último moderador); por último se pueden visualizar los **datasets** aceptados y los pendientes de aceptación, pudiendo aceptarlos o rechazarlos. 
+
+Todos los cambios referentes a la moderación de comunidades es exclusivo para los usuarios con rol de administrador o moderador
 
 #### Doble factor de autenticación:
 
