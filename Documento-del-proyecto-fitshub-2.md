@@ -119,14 +119,15 @@ Finalmente, se adjunta un listado con los nuevos tests implementados por cada un
   * test_recommendations_no_doi_excluded()
   * test_recommendations_empty_when_no_candidates()
 
+## Integración con otros equipos 
+* [fitshub-2](https://github.com/orgs/egc-fitshub/teams/group-1) - Esta integración ha consistido principalmente en:
+  * Cada equipo realizó uno de los Work Items obligatorios: fitshub-1 implementó [Fakenodo](https://github.com/EGCETSII/uvlhub/issues/103), mientras que fitshub-2 implementó la [migración de UVLhub a Fitshub](https://github.com/EGCETSII/uvlhub/issues/104). Estos cambios tuvieron que integrarse uno con el otro.
+  * Integración de la funcionalidad de [Mailhog](https://github.com/EGCETSII/uvlhub/issues/95) (elaborada por fitshub-2) con el envío de emails de [recuperación de contraseña](https://github.com/EGCETSII/uvlhub/issues/82) (elaborado por fitshub-1)
+  * Se hizo uso de las [comunidades](https://github.com/EGCETSII/uvlhub/issues/99) implementadas por fitshub-1 para los algoritmos de priorización de [Trending Datasets](https://github.com/EGCETSII/uvlhub/issues/100) y [Automatic Recommendations](https://github.com/EGCETSII/uvlhub/issues/98) de fitshub-1.
 
-## Integración con otros equipos
-Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. 
+
 ## Descripción del sistema
 El sistema implementado como parte del proyecto FitsHub es una plataforma colaborativa y repositorio de modelos en formato FITS (Flexible Image Transport System), diseñados para su uso en astronomía. Se trata de un fork del proyecto [UVLHub](https://github.com/EGCETSII/uvlhub), y consiste en una aplicación web desarrollada en Python, empleando el framework Flask.
 
