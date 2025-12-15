@@ -103,15 +103,33 @@ Luego, en el tablero kanban, moveremos la issue al estado **“En progreso”**.
 
 * Añadir en el apartado de **rutas** una nueva variable que registre el estado del **2FA**.
 * Añadir esta variable a los valores que la ruta envía al **frontend**.
+```python
+fa_status = "Enabled" if current_user.profile.enabled_two_factor else "Disabled"  # ← línea añadida
+
+return render_template(
+    "profile/summary.html",
+    user_profile=current_user.profile,
+    user=current_user,
+    datasets=user_datasets_pagination.items,
+    pagination=user_datasets_pagination,
+    total_datasets=total_datasets_count,
+    fa_status=fa_status,  # ← línea añadida
+```
+> No se debe realizar nada extra para el campo del **rol**, ya que actualmente se pasa el perfil completo del usuario.
 
 #### Frontend
 
-* Añadir **dos líneas**, una por cada nuevo campo, para que se muestren:
+* Añadir el siguiente código , para que se muestren:
 
   * Rol del usuario
   * Estado del 2FA
-
-> No se debe realizar nada extra para el campo del **rol**, ya que actualmente se pasa el perfil completo del usuario.
+```html
+<div class="role-container mb-3">
+    <span class="badge bg-primary role-badge">
+        Role: {{ user.role.name }}
+    </span>
+</div>
+```
 
 ---
 
@@ -141,11 +159,11 @@ git commit -m "mensaje (debe seguir conventional commits)"
 
 ### 6. Actualización y ejecución de tests
 
-* Modificaremos el **test de profile** necesario para que se ajuste al nuevo número de parámetros.
+* Modificaremos el **test de interfaz de profile** necesario para que se ajuste al nuevo número de parámetros.
 * Ejecutaremos los tests con:
 
 ```bash
-rosemary test profile
+rosemary selenium profile
 ```
 
 Luego, realizamos un commit de los tests y subimos los cambios al repositorio remoto:
