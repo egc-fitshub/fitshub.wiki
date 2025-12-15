@@ -384,12 +384,39 @@ Para garantizar la **calidad, estabilidad y correcto funcionamiento** de FitsHub
 
 Estas herramientas en conjunto aseguran que FitsHub mantiene un **alto nivel de calidad**, que los cambios en el código no introduzcan errores y que la aplicación responda correctamente tanto en pruebas locales como en entornos de despliegue.
 
+### Integración continua y procesos de gestión
+En cuanto a la metodología de ramas, este repositorio sigue una variación del EGCFlow, considerando la integración entre los dos equipos fitshub en un único repositorio. Cada equipo cuenta con una rama trunk: `trunk-g1` y `trunk-g2`. En estas ramas se integra el trabajo de los miembros del equipo correspondiente. Adicionalmente, en la rama `integration-trunk` se integra el contenido de las ramas de los equipos. Finalmente en `main` se encuentra el código que se presenta para los milestones y las releases del proyecto. Adicionalmente se usan ramas feature-task con el formato ft/nombre y ramas bug fix con el formato bf/nombre.
+
+En cuanto a la política de commits, los mensajes de commit han de seguir Conventional Commits. 
+
+En cuanto a la integración continua, hay definidos cinco scripts de CI y dos scripts de CD. Cuando se hace push a `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`, se ejecutan las siguientes acciones de CI: 
+- Codacy CI: Realiza un análisis estático automático del proyecto.
+- Conventional Commits Syntax Checker: Asegura que los mensajes de commit siguen Conventional Commits.
+- Pytest: Corre los tests unitarios y de integración del proyecto.
+- Python Lint: Comprueba si el nuevo código cumple el estilo del proyecto.
+
+Adicionalmente, cuando se hace un push a main se realiza automáticamente una release del proyecto a la que se le añade una etiqueta siguiendo el versionado semántico según si el último commit del merge es fix, feat o feat con breaking change.
+
+En cuanto a los scripts de CD, contamos con una acción que despliega el código de la aplicación a _Render_ cuando se hace push a `main`, `integration-trunk`, `trunk-g1` o `trunk-g2`. Adicionalmente, cuando se publica una nueva release del proyecto, se publica también la imagen de Docker del proyecto en _Dockerhub_.
+
+Además, contamos con una acción de _Github_ que envía una notificación a un grupo de _Telegram_ con el resultado de cada acción una vez que estas finalizan su ejecución.
+
+En cuanto a la gestión del cambio, para la creación de issues se han establecido una serie de plantillas dependiendo del tipo de issue. Contamos con los siguientes tipos de issue:
+- Enhancement task: para nuevas mejoras.
+- Documentation task: para añadir documentación.
+- Incident: para solucionar bugs.
+- Pipeline task: para tareas de integración continua y despliegue continuo.
+- Work Item: para los distintos work items del proyecto.
+
+Una vez creada, en el tablero de Github Projects se les asigna un estado (Pendiente, En progreso, Hecho), una responsabilidad (dependiendo del equipo al que afecta la issue) y una prioridad (alta, media o baja). Adicionalmente, asignamos un issue padre si se trata de una subtarea de un issue mayor. Finalmente, se le asigna a uno de los miembros de los equipos.
+
+El proyecto se puede correr en local, Docker o Vagrant. Esto se puede hacer de forma sencilla usando el comando python -m run.  Adicionalmente, el proyecto está desplegado en _Render_. La rama `main` está desplegada en producción, mientras que `trunk-g1`, `trunk-g2` e `integration-trunk` están desplegados en desarrollo.
+
 
 ### Ejercicio de propuesta de cambio
 Como propuesta de cambio, se plantea incorporar el número de descargas como un parámetro adicional para incrementar el score de recomendación. De este modo, cuando un usuario acceda a un dataset, podrá visualizar aquellos conjuntos de datos que, además de ser similares al mismo, cuentan con mayor popularidad, es decir, mayor número de descargas.
 
 En caso de empate entre recomendaciones, se priorizará el score calculado sin considerar las descargas. Asimismo, se habilitará un botón que permitirá al usuario alternar entre las recomendaciones basadas únicamente en la relevancia (implementación actual) y aquellas que incluyen el factor de descargas (propuesta de cambio).
-
 
 #### Flujo de trabajo a seguir
 
