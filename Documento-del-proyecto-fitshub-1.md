@@ -101,8 +101,8 @@ Luego, en el tablero kanban, moveremos la issue al estado **“En progreso”**.
 
 #### Backend
 
-* Añadir en el apartado de **rutas** una nueva variable que registre el estado del **2FA**.
-* Añadir esta variable a los valores que la ruta envía al **frontend**.
+En `routes.py`, añadiremos al método correspondiente a la ruta `@profile_bp.route("/profile/summary")` la siguiente modificación:
+* Añadiremos una nueva variable, en este caso, `fa_status` para registrar el estado del factor de doble autenticación. Esta variable, será añadida también a los argumentos que se pasan a la plantilla html.
 ```python
 fa_status = "Enabled" if current_user.profile.enabled_two_factor else "Disabled"  # ← línea añadida
 
@@ -119,16 +119,28 @@ return render_template(
 
 #### Frontend
 
-* Añadir el siguiente código , para que se muestren:
-
-  * Rol del usuario
-  * Estado del 2FA
+* Modificaremos `summary.html`, para reflejar los cambios que hemos realizado, en concreto queremos que muestre:
+* Rol del usuario
+* Estado del 2FA
 ```html
-<div class="role-container mb-3">
-    <span class="badge bg-primary role-badge">
-        Role: {{ user.role.name }}
-    </span>
-</div>
+<div class="card shadow-sm" > 
+            <div class="card-header card-dark"> 
+                <h5 class="card-title mb-0" style="color: white; font-size: 15px;">Profile Information</h5>
+            </div>
+            <div class="card-body">
+                <div class = "role-container mb-3">
+                    <span class="badge bg-primary role-badge">Role: {{ user.role.name }}</span>
+                </div>
+                <p class="card-text h5"><i class="fa fa-user"></i> <strong>Name:</strong> {{user_profile.name}}</p>
+                <p class="card-text h5"><i class="fa fa-user-circle"></i> <strong>Surname:</strong> {{user_profile.surname}}</p>
+                <p class="card-text h5"><i class="fa fa-building"></i> <strong>Affiliation:</strong> {{user_profile.affiliation}}</p>
+                <p class="card-text h5"><i class="fa fa-id-card"></i> <strong>Orcid:</strong> {{user_profile.orcid}}</p>
+                <p class="card-text h5"><i class="fa fa-auth"></i> <strong>2FA:</strong> {{fa_status}}</p>
+                <p class="card-text h5"><i class="fa fa-envelope"></i> <strong>Email:</strong> {{user.email}}</p>
+                <p class="card-text h5"><i class="fa fa-database"></i> <strong>Uploaded datasets:</strong> {{ total_datasets }} datasets</p>
+            </div>
+            
+        </div>
 ```
 
 ---
