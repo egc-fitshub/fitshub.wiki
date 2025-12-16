@@ -455,9 +455,6 @@ Cuando el cambio ya está integrado en `main`, se elimina la rama de trabajo par
 git push origin --delete <nombre_rama>
 ```
 
-### Entorno de desarrollo (800 palabras aproximadamente)
-Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
-
 ## Ejercicio de propuesta de cambio
 
 Nuestra propuesta de cambio es añadir dos nuevos campos en el perfil de un usuario para mostrar más información relevante. Los campos que añadiremos serán:
